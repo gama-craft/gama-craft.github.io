@@ -1,6 +1,6 @@
 # Gama Craft
 
-A responsive, buildless corporate website using the supplied red brand mark and a charcoal palette.
+A static studio homepage and the Route Studio product page. No build step is required.
 
 ## Local preview
 
@@ -8,9 +8,12 @@ Run `python -m http.server 4173 --bind 127.0.0.1` from this directory, then open
 
 - `index.html`: page content and accessible navigation
 - `styles.css`: responsive layout, graphics, and reduced-motion support
-- `app.js`: mobile menu, service dialogs, and email copy
+- `app.js`: mobile navigation, Unity comparison dialog, and email copy
 - `images/brand-mark.png`: supplied transparent logo
+- `images/unity-outlines-and-meshes.webp`: OSM building outlines and Unity models from the Mechureal development notes
+- `route-studio/`: product page and shared cycling photo, overlay, and editor screenshot
+- `fonts/`: locally hosted Pretendard Variable and its license
 
-The contact links open an email draft; no email is sent by the website. Fonts are loaded from Google Fonts with system fallbacks.
+The contact link opens an email draft. The website does not send email.
 
-The isolated `gamacraft-redline/` folder holds the private Sites deployment copy and its hosting manifest. Copy the three source files and brand mark into its `dist/` directory before publishing a new version.
+The isolated `gamacraft-redline/` folder holds the private Sites deployment copy and its hosting manifest. When updating that copy, include `index.html`, `styles.css`, `app.js`, `preview.png`, `images/`, `fonts/`, and the entire `route-studio/` directory in `dist/`.
