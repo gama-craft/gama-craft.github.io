@@ -17,4 +17,6 @@ Run `python -m http.server 4173 --bind 127.0.0.1` from this directory, then open
 
 The contact link opens an email draft. The website does not send email.
 
+When changing `styles.css` or `app.js`, update its `?v=` value in `index.html` in the same commit. Use the first 12 characters of the file's SHA-256 hash with LF line endings so cached assets stay paired with the corresponding markup.
+
 The isolated `gamacraft-redline/` folder holds the private Sites deployment copy and its hosting manifest. When updating that copy, include `index.html`, `styles.css`, `app.js`, `preview.png`, `images/`, `fonts/`, and the entire `route-studio/` directory in `dist/`.
