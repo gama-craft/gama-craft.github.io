@@ -19,6 +19,17 @@ document.addEventListener('keydown', event => {
 });
 matchMedia('(max-width: 700px)').addEventListener('change', () => setMenu(false));
 
+const ticker = document.querySelector('.ticker');
+const track = ticker.querySelector('.ticker-track');
+const pauseButton = ticker.querySelector('button');
+track.append(track.firstElementChild.cloneNode(true));
+pauseButton.hidden = false;
+pauseButton.addEventListener('click', () => {
+  const paused = ticker.classList.toggle('paused');
+  pauseButton.setAttribute('aria-label', paused ? '흐르는 문구 재생' : '흐르는 문구 일시 정지');
+  pauseButton.querySelector('path').setAttribute('d', paused ? 'M7 4l12 8-12 8z' : 'M8 5v14M16 5v14');
+});
+
 const cityDialog = document.querySelector('#city-detail');
 document.querySelector('[aria-controls="city-detail"]').addEventListener('click', () => {
   cityDialog.showModal();

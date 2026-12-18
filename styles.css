@@ -103,12 +103,11 @@ nav a:hover, .product:hover, footer a:hover, .address a:hover {
 }
 
 .hero-inner {
-  display: grid;
-  grid-template-columns: 40% 60%;
-  align-items: center;
-  padding-block: clamp(36px, 4vw, 66px);
-  border-bottom: 1px solid var(--line);
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(50px, 5.5vw, 90px) clamp(68px, 7vw, 110px);
 }
+.intro { position: relative; z-index: 1; width: fit-content; }
 h1 {
   font-family: "Barlow Condensed", Impact, sans-serif;
   font-size: min(13.35vw, 208px);
@@ -135,9 +134,60 @@ h1 span { display: block; color: var(--red); }
   transition: background .2s, border-color .2s;
 }
 .jump:hover svg, .product:hover { border-color: var(--red); background: var(--red); color: white; }
-.photo { position: relative; }
-.landscape { aspect-ratio: 1.5; object-fit: cover; }
-.stats { position: absolute; bottom: 0; right: 0; width: 84%; }
+.kiln {
+  position: absolute;
+  inset: 0 calc(-1 * var(--gutter)) 0 6%;
+}
+.kiln img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center 72%;
+}
+.kiln::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--paper), #111110e8 21%, transparent 54%),
+    linear-gradient(0deg, var(--paper), transparent 21%, transparent 78%, var(--paper));
+}
+.ticker {
+  position: relative;
+  overflow: hidden;
+  color: var(--paper);
+  background: var(--red);
+  transform: skewY(-1.6deg);
+  padding-block: 14px;
+}
+.ticker-track { display: flex; width: max-content; }
+.ticker-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  min-width: 100vw;
+  white-space: nowrap;
+  font: 900 clamp(30px, 3vw, 48px)/1 "Barlow Condensed", Impact, sans-serif;
+}
+.ticker-group span { display: flex; align-items: center; gap: .75em; padding-left: .75em; }
+.ticker-group span::after {
+  content: "";
+  width: .8em;
+  height: .8em;
+  background: url("images/kiln-brush.svg") center / contain no-repeat;
+}
+.ticker button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  padding-inline: 16px;
+  background: var(--red);
+  box-shadow: -12px 0 16px var(--red);
+}
+.ticker button:focus-visible { outline-offset: -5px; }
+@keyframes scroll-band { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track:has(.ticker-group + .ticker-group) { animation: scroll-band 32s linear infinite; }
+  .ticker.paused .ticker-track { animation-play-state: paused; }
+}
 figcaption {
   display: flex;
   flex-wrap: wrap;
@@ -204,8 +254,7 @@ dialog figcaption, .details { margin-inline: 24px; }
   :root { --gutter: 5vw; --bar: 76px; }
   .studio, .contact .wrap { grid-template-columns: 1fr; gap: 28px; }
   .address a { font-size: 5.5vw; }
-  .hero-inner { grid-template-columns: 44% 56%; }
-  .landscape { aspect-ratio: 1.16; }
+  .kiln { left: 12%; }
 }
 @media (max-width: 700px) {
   :root { --bar: 66px; --gutter: 6vw; }
@@ -224,13 +273,17 @@ dialog figcaption, .details { margin-inline: 24px; }
   }
   .menu[aria-expanded=false] + nav { display: none; }
   .product { order: 0; margin-left: auto; font-size: 14px; gap: 7px; padding-inline: 12px; }
-  .hero-inner { grid-template-columns: 1fr; gap: 28px; padding-block: 34px; }
+  .hero-inner { padding-block: 40px 12px; }
+  .kiln { position: relative; inset: auto; margin: -48px calc(-1 * var(--gutter)) 0; height: 74vw; }
+  .kiln img { object-position: 70% center; }
+  .kiln::after {
+    background: linear-gradient(0deg, var(--paper), transparent 18%, transparent 60%, var(--paper) 98%);
+  }
+  .ticker { padding-block: 11px; }
   h1 { font-size: min(25vw, 128px); }
   .intro p { margin-top: 22px; font-size: clamp(16px, 4.2vw, 19px); }
   .jump { margin-top: 14px; font-size: 14px; gap: 14px; }
   .jump svg { width: 42px; height: 42px; padding: 9px; }
-  .landscape { aspect-ratio: 16/9; }
-  .stats { width: 100%; }
   figcaption { font-size: 12px; }
   .grid { grid-template-columns: 1fr; gap: 48px; margin-top: 24px; }
   h3 { margin: 16px 0 8px; }
@@ -253,5 +306,8 @@ dialog figcaption, .details { margin-inline: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
+  .ticker button, .ticker-group + .ticker-group { display: none; }
+  .ticker-track { width: 100%; }
+  .ticker-group { flex-wrap: wrap; gap: 6px 0; font-size: clamp(18px, 3vw, 32px); }
   * { transition: none !important; }
 }

@@ -8,10 +8,11 @@ Run `python -m http.server 4173 --bind 127.0.0.1` from this directory, then open
 
 - `index.html`: page content and accessible navigation
 - `styles.css`: responsive layout, graphics, and reduced-motion support
-- `app.js`: mobile navigation, Unity comparison dialog, and email copy
+- `app.js`: mobile navigation, scrolling banner controls, Unity comparison dialog, and email copy
 - `images/brand-mark.png`: supplied transparent logo
+- `images/kiln-night.png`: original AI-generated kiln artwork for the homepage
 - `images/unity-outlines-and-meshes.webp`: OSM building outlines and Unity models from the Mechureal development notes
-- `route-studio/`: product page and shared cycling photo, overlay, and editor screenshot
+- `route-studio/`: product page and shared editor screenshot
 - `fonts/`: locally hosted Pretendard Variable and Barlow Condensed Black with their licenses
 
 The contact link opens an email draft. The website does not send email.
