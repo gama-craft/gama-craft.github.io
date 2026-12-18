@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>가마크래프트 | Gama Craft</title>
-  <meta name="description" content="경기도 이천의 개발 스튜디오 가마크래프트입니다. 게임, 시뮬레이션, 창작 도구를 개발합니다. Route Studio와 OpenStreetMap 기반 3D 도시 환경을 소개합니다.">
+  <meta name="description" content="경기도 이천의 개발 스튜디오 가마크래프트입니다. 게임, 시뮬레이션, 창작 도구를 개발합니다. Route Studio와 디지털 트윈에 활용할 수 있는 3D 도시 환경 구현 도구를 소개합니다.">
   <meta name="theme-color" content="#111110">
   <link rel="canonical" href="https://gamacraft.com/">
   <meta property="og:type" content="website">
@@ -93,8 +93,8 @@
               <small>지도 데이터 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 기여자</a></small>
             </figcaption>
           </figure>
-          <h3><button type="button" aria-haspopup="dialog" aria-controls="city-detail">OSM 기반 3D 도시 환경 <svg aria-hidden="true"><use href="#expand"/></svg></button></h3>
-          <p>OpenStreetMap(OSM)의 도로망과 건물 윤곽을 바탕으로 3D 엔진에서 실제 도시를 재현합니다. 골목이 이어지는 방향과 건물 사이의 간격을 살려 게임 맵이나 주행 시뮬레이션에 활용할 수 있습니다.</p>
+          <h3><button type="button" aria-haspopup="dialog" aria-controls="city-detail">3D 도시 환경 구현 도구 <svg aria-hidden="true"><use href="#expand"/></svg></button></h3>
+          <p>OpenStreetMap(OSM)의 도로망과 건물 윤곽을 3D 엔진으로 옮겨 실제 도시를 재현하는 도구입니다. 완성한 도시 모델은 디지털 트윈의 기반으로 쓰거나 게임 맵과 주행 시뮬레이션에 활용할 수 있습니다.</p>
         </article>
       </div>
     </section>
@@ -134,7 +134,7 @@
 
   <dialog id="city-detail" aria-labelledby="city-title">
     <form method="dialog">
-      <h2 id="city-title">OSM 기반 3D 도시 환경</h2>
+      <h2 id="city-title">3D 도시 환경 구현 도구</h2>
       <button aria-label="닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     </form>
     <figure>
@@ -149,6 +149,8 @@
       <p>OpenStreetMap에는 도로의 중심선과 건물의 바닥 윤곽이 위도와 경도로 기록돼 있습니다. 이 좌표를 미터 단위로 변환하면 Unity 같은 3D 엔진에서도 길이 꺾이는 지점과 건물 사이의 간격을 유지할 수 있습니다.</p>
       <h3>도로와 건물 표현</h3>
       <p>도로 중심선에 폭을 주면 차가 다닐 수 있는 노면이 생깁니다. 건물은 지도에 그려진 윤곽을 따라 벽을 세우고 지붕을 덮습니다. 지도에 높이 정보가 없는 건물은 3D 편집기에서 높이를 따로 조정할 수 있습니다.</p>
+      <h3>도시 디지털 트윈</h3>
+      <p>3D 도시 모델에 실제 이동 기록을 연결하면 차량이 지나간 길을 시간 순서대로 재현할 수 있습니다. 예를 들어 차량이 속도를 줄인 구간을 지도에서 찾고, 그 지점의 도로 폭과 교차로 구조를 입체로 살펴볼 수 있습니다.</p>
       <h3>게임과 시뮬레이션에서의 활용</h3>
       <p>게임에서는 실제 골목과 교차로가 이어지는 방식을 살려 이동 경로를 설계할 수 있습니다. 주행 시뮬레이션에서는 같은 구간을 운전자 시점으로 살펴보며 도로의 폭이나 건물에 가려지는 시야를 확인할 수 있습니다.</p>
     </div>
