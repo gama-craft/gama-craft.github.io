@@ -12,7 +12,7 @@ Run `python -m http.server 4173 --bind 127.0.0.1` from this directory, then open
 - `images/brand-mark.png`: supplied transparent logo
 - `images/unity-outlines-and-meshes.webp`: OSM building outlines and Unity models from the Mechureal development notes
 - `route-studio/`: product page and shared cycling photo, overlay, and editor screenshot
-- `fonts/`: locally hosted Pretendard Variable and its license
+- `fonts/`: locally hosted Pretendard Variable and Barlow Condensed Black with their licenses
 
 The contact link opens an email draft. The website does not send email.
 
