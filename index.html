@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>가마크래프트 | Gama Craft</title>
-  <meta name="description" content="가마크래프트는 지도와 이동 기록을 활용해 도시 시뮬레이션과 영상 편집 도구를 만듭니다. Route Studio와 디지털 트윈 작업을 소개합니다.">
-  <meta name="theme-color" content="#142521">
+  <meta name="description" content="경기도 이천의 개발 스튜디오 가마크래프트입니다. 게임, 시뮬레이션, 창작 도구를 개발합니다. Route Studio와 OpenStreetMap 기반 3D 도시 환경을 소개합니다.">
+  <meta name="theme-color" content="#111110">
   <link rel="canonical" href="https://gamacraft.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gama Craft">
   <meta property="og:title" content="가마크래프트 | Gama Craft">
-  <meta property="og:description" content="지도와 이동 기록을 활용해 도시 시뮬레이션과 영상 편집 도구를 만듭니다.">
+  <meta property="og:description" content="가마크래프트는 경기도 이천에서 게임과 시뮬레이션, 창작 도구를 만드는 개발 스튜디오입니다.">
   <meta property="og:url" content="https://gamacraft.com/">
   <meta property="og:image" content="https://gamacraft.com/preview.png">
   <meta property="og:image:width" content="1200">
@@ -18,12 +18,13 @@
   <meta property="og:image:alt" content="가마크래프트 로고">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="가마크래프트 | Gama Craft">
-  <meta name="twitter:description" content="지도와 이동 기록을 활용해 도시 시뮬레이션과 영상 편집 도구를 만듭니다.">
+  <meta name="twitter:description" content="가마크래프트는 경기도 이천에서 게임과 시뮬레이션, 창작 도구를 만드는 개발 스튜디오입니다.">
   <meta name="twitter:image" content="https://gamacraft.com/preview.png">
   <meta name="twitter:image:alt" content="가마크래프트 로고">
   <link rel="icon" href="images/brand-mark.png" type="image/png">
   <link rel="apple-touch-icon" href="images/brand-mark.png">
   <link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -36,14 +37,14 @@
   <header>
     <div class="wrap bar">
       <a class="brand" href="#top" aria-label="가마크래프트 홈">
-        <img src="images/brand-mark.png" width="222" height="279" alt="">Gama Craft
+        <img src="images/brand-mark.png" width="222" height="279" alt=""><span>GAMA<br>CRAFT</span>
       </a>
       <a class="product" href="route-studio/">Route Studio <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       <button class="menu" type="button" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
       </button>
       <nav id="nav" aria-label="주요 메뉴">
-        <a href="#work">프로젝트</a>
+        <a href="#work">제품과 기술</a>
         <a href="#about">스튜디오</a>
         <a href="#contact">문의</a>
       </nav>
@@ -53,33 +54,47 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
         <div class="intro">
-          <h1 id="hero-title">가마크래프트</h1>
-          <p>지도와 이동 기록을 활용해<br>도시 시뮬레이션과 영상 편집 도구를 만듭니다.</p>
-          <a class="jump" href="#work">프로젝트 보기 <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <h1 id="hero-title" aria-label="가마크래프트">GAMA <span>CRAFT</span></h1>
+          <p>가마크래프트는 경기도 이천에서<br>게임과 시뮬레이션, 창작 도구를 만듭니다.</p>
+          <a class="jump" href="#work">제품과 기술 보기 <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <figure class="sample">
-          <img class="landscape" src="route-studio/assets/ride.webp" width="1600" height="900" alt="강변 자전거길을 달리는 사람들" fetchpriority="high">
-          <img class="stats" src="route-studio/assets/stats.webp" width="1920" height="1080" alt="예시 속도 시속 21.5km, 이동 거리 1.39km">
-          <figcaption><a href="route-studio/">Route Studio</a> <span>자전거 주행 기록 합성 예시</span></figcaption>
+          <div class="photo">
+            <img class="landscape" src="route-studio/assets/ride.webp" width="1600" height="900" alt="강변 자전거길을 달리는 사람들" fetchpriority="high">
+            <img class="stats" src="route-studio/assets/stats.webp" width="1920" height="1080" alt="예시 속도 시속 21.5km, 이동 거리 1.39km">
+          </div>
+          <figcaption>
+            <span><a href="route-studio/">Route Studio</a> 주행 기록 합성 예시</span>
+            <small>사진 <a href="https://unsplash.com/photos/a-group-of-people-riding-bikes-down-a-road-next-to-a-river-QxRBg2LbjoE">Vau Kim / Unsplash</a></small>
+          </figcaption>
         </figure>
       </div>
     </section>
 
     <section class="wrap projects" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">프로젝트</h2>
+      <h2 id="work-title">제품과 기술</h2>
       <div class="grid">
         <article>
-          <a class="project" href="route-studio/">
+          <figure>
             <img class="screen" src="route-studio/assets/session.webp" width="1440" height="900" alt="Route Studio 편집기에서 자전거 사진에 경로와 속도를 배치한 화면">
-            <h3>Route Studio <svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-            <p>GPX 기록을 영상에 넣는 Windows용 편집 도구입니다. 경로 지도와 속도, 고도 그래프를 원하는 위치에 배치할 수 있습니다.</p>
-          </a>
+            <figcaption>
+              <span>Route Studio 편집 화면</span>
+              <small>예시 사진 <a href="https://unsplash.com/photos/a-person-bikes-near-the-city-waterfront-ckSlGnUqNjU">Dohyuk You / Unsplash</a></small>
+            </figcaption>
+          </figure>
+          <h3><a class="project" href="route-studio/">Route Studio <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+          <p>운동이나 여행 중에 남긴 GPX 기록을 영상에 더하는 Windows용 편집 도구입니다. 경로 지도와 속도, 고도 그래프를 원하는 위치에 배치하고 배경이 투명한 영상으로 저장할 수 있습니다.</p>
         </article>
         <article class="city">
-          <img class="screen" src="images/unity-outlines-and-meshes.webp" width="1650" height="720" alt="Unity에서 건물 외곽선에 높이를 적용한 3D 도시 모델">
-          <h3><button type="button" aria-haspopup="dialog" aria-controls="city-detail">도시 디지털 트윈 <svg aria-hidden="true"><use href="#expand"/></svg></button></h3>
-          <p>수원시청 주변의 도로와 건물을 Unity로 옮긴 예시입니다. 지도에서 읽은 건물 외곽선과 3D 모델을 나란히 볼 수 있습니다.</p>
-          <small>지도 데이터 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 기여자</a></small>
+          <figure>
+            <img class="screen" src="images/unity-outlines-and-meshes.webp" width="1650" height="720" alt="지도에서 가져온 건물 윤곽과 Unity에서 높이를 적용한 3D 건물">
+            <figcaption>
+              <span>Unity 도시 모델</span>
+              <small>지도 데이터 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 기여자</a></small>
+            </figcaption>
+          </figure>
+          <h3><button type="button" aria-haspopup="dialog" aria-controls="city-detail">OSM 기반 3D 도시 환경 <svg aria-hidden="true"><use href="#expand"/></svg></button></h3>
+          <p>OpenStreetMap(OSM)의 도로망과 건물 윤곽을 바탕으로 3D 엔진에서 실제 도시를 재현합니다. 골목이 이어지는 방향과 건물 사이의 간격을 살려 게임 맵이나 주행 시뮬레이션에 활용할 수 있습니다.</p>
         </article>
       </div>
     </section>
@@ -87,10 +102,10 @@
     <section class="wrap studio" id="about" aria-labelledby="studio-title">
       <h2 id="studio-title">스튜디오</h2>
       <div class="studio-copy">
-        <p>가마크래프트는 경기도 이천에 있는 소프트웨어 개발 스튜디오입니다.</p>
+        <p>가마크래프트는 이천시 신둔면에 자리한 소프트웨어 개발 스튜디오입니다.</p>
         <dl>
-          <div><dt>시뮬레이션</dt><dd>도시의 도로와 건물을 모델링하고 항공기 이동 경로를 시각화합니다.</dd></div>
-          <div><dt>게임과 전시</dt><dd>Unity와 Unreal Engine으로 게임, 지역 안내 지도, 관람객의 움직임에 반응하는 전시 콘텐츠를 만듭니다.</dd></div>
+          <div><dt>게임과 전시</dt><dd>Unity와 Unreal Engine으로 게임과 전시 콘텐츠를 만듭니다. 실제 지형을 반영한 게임 맵부터 관람객의 움직임에 반응하는 전시까지, 사용자가 직접 조작하고 탐색할 수 있는 환경을 설계합니다.</dd></div>
+          <div><dt>디지털 트윈</dt><dd>지도 데이터를 바탕으로 도시를 3D로 재현하고, 차량과 항공기의 이동 경로를 시각화합니다. 도로를 따라 이동하거나 상공에서 경로를 내려다보며 주변 환경을 확인할 수 있습니다.</dd></div>
           <div><dt>연구와 교육</dt><dd>인공지능과 인간·컴퓨터 상호작용(HCI)을 연구하고, 실습 워크숍에서 코드와 제작 과정을 공유합니다.</dd></div>
         </dl>
       </div>
@@ -112,25 +127,31 @@
   <footer>
     <div class="wrap">
       <span>© <span id="year">2026</span> Gama Craft</span>
-      <small>사진 <a href="https://unsplash.com/photos/a-group-of-people-riding-bikes-down-a-road-next-to-a-river-QxRBg2LbjoE">Vau Kim</a>, <a href="https://unsplash.com/photos/a-person-bikes-near-the-city-waterfront-ckSlGnUqNjU">Dohyuk You</a> / Unsplash</small>
+      <small>경기도 이천시 신둔면</small>
       <a href="#top">맨 위로 <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </footer>
 
   <dialog id="city-detail" aria-labelledby="city-title">
     <form method="dialog">
-      <h2 id="city-title">도시 디지털 트윈</h2>
+      <h2 id="city-title">OSM 기반 3D 도시 환경</h2>
       <button aria-label="닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     </form>
     <figure>
       <img src="images/unity-outlines-and-meshes.webp" width="1650" height="720" alt="왼쪽은 지도에서 읽은 평면 윤곽, 오른쪽은 Unity에서 만든 건물 모델">
-      <figcaption>Unity에서 본 건물 외곽선과 3D 모델</figcaption>
+      <figcaption>
+        <span>건물 외곽선과 Unity에서 생성한 3D 모델</span>
+        <small>지도 데이터 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 기여자</a></small>
+      </figcaption>
     </figure>
-    <p>수원시청 주변의 도로와 건물 위치를 Unity 좌표로 변환했습니다. 도로 중심선에는 폭을 주고 건물 외곽선에는 높이를 더해, 거리와 건물 배치를 입체로 확인할 수 있습니다.</p>
-    <small>
-      <span>구현 과정 <a href="https://mechureal.github.io/ko/devlog/osm-to-unity/">Mechureal 개발 일지</a></span>
-      <span>지도 데이터 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 기여자</a></span>
-    </small>
+    <div class="details">
+      <h3>지도에서 3D 공간으로</h3>
+      <p>OpenStreetMap에는 도로의 중심선과 건물의 바닥 윤곽이 위도와 경도로 기록돼 있습니다. 이 좌표를 미터 단위로 변환하면 Unity 같은 3D 엔진에서도 길이 꺾이는 지점과 건물 사이의 간격을 유지할 수 있습니다.</p>
+      <h3>도로와 건물 표현</h3>
+      <p>도로 중심선에 폭을 주면 차가 다닐 수 있는 노면이 생깁니다. 건물은 지도에 그려진 윤곽을 따라 벽을 세우고 지붕을 덮습니다. 지도에 높이 정보가 없는 건물은 3D 편집기에서 높이를 따로 조정할 수 있습니다.</p>
+      <h3>게임과 시뮬레이션에서의 활용</h3>
+      <p>게임에서는 실제 골목과 교차로가 이어지는 방식을 살려 이동 경로를 설계할 수 있습니다. 주행 시뮬레이션에서는 같은 구간을 운전자 시점으로 살펴보며 도로의 폭이나 건물에 가려지는 시야를 확인할 수 있습니다.</p>
+    </div>
   </dialog>
 </body>
 </html>
