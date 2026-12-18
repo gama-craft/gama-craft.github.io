@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" frameDuration="1/30s" width="1920" height="1080" />
+  </resources>
+  <library>
+    <event name="Route Studio">
+      <project name="Route Studio · 원본 GPX">
+        <sequence format="r1" tcStart="0s" tcFormat="NDF" duration="14400/30s">
+          <spine>
+            <gap name="Route Studio · 원본 GPX" offset="0s" start="0s" duration="14400/30s">
+              <marker start="0/30s" duration="1/30s" value="트림" note="GPX 00:00:00.000 – 00:00:12.000" />
+              <marker start="1440/30s" duration="1/30s" value="정지" note="GPX 00:00:48.000 – 00:01:00.000" />
+              <marker start="2550/30s" duration="1/30s" value="직접 삭제" note="GPX 00:01:25.000 – 00:02:03.000" />
+              <marker start="9540/30s" duration="1/30s" value="정지" note="GPX 00:05:18.000 – 00:05:24.000" />
+              <marker start="13800/30s" duration="1/30s" value="트림" note="GPX 00:07:40.000 – 00:08:00.000" />
+            </gap>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

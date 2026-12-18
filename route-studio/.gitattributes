@@ -1,0 +1,3 @@
+# Keep downloadable samples byte-identical to the Windows release.
+markers/* binary
+presets/*.json text eol=lf

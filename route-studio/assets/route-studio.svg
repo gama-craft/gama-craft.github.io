@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Route Studio</title>
+  <path id="tile" fill="#FF5C1A" d="M31 0H97A31 31 0 0 1 128 31V97A31 31 0 0 1 97 128H31A31 31 0 0 1 0 97V31A31 31 0 0 1 31 0Z"/>
+  <path id="route" fill="#030303" d="M16 103L36 36Q40 23 54 23H80C119 23 117 66 86 77L105 103H78L58 75Q52.5 67.5 58 59L68 43H55L38 103Z"/>
+  <path id="pin" fill="#EEEAE2" fill-rule="evenodd" d="M65 63L72.231 42.789A12.5 12.5 0 1 1 86.146 59.314ZM78.8 47A5.2 5.2 0 1 0 89.2 47A5.2 5.2 0 1 0 78.8 47Z"/>
+</svg>

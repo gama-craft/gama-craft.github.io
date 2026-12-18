@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Route Studio — GPX를 영상 오버레이로 | 가마크래프트</title>
+  <meta name="description" content="러닝 기록과 여행 브이로그에 GPX 지도와 속도를 더하세요. Premiere Pro XML, Final Cut Pro FCPXML, DaVinci Resolve EDL 마커와 CSV를 내보내는 가마크래프트의 무료 Windows 앱입니다.">
+  <meta name="theme-color" content="#111110">
+  <link rel="canonical" href="https://gamacraft.com/route-studio/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="가마크래프트">
+  <meta property="og:title" content="Route Studio — 지나온 길을 영상 위에">
+  <meta property="og:description" content="GPX로 운동 영상과 여행 브이로그에 지도와 속도를 더하세요. 정지 구간은 Premiere Pro·Final Cut Pro·DaVinci Resolve용 마커로 내보내세요.">
+  <meta property="og:url" content="https://gamacraft.com/route-studio/">
+  <meta property="og:image" content="https://gamacraft.com/route-studio/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="러닝, 자전거, 오토바이, 자동차 여행 영상을 위한 가마크래프트 Route Studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/route-studio.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/ride.webp" as="image">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="release.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="pop" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-4 3 2 4-5 5 5"/></symbol>
+    <symbol id="slope" viewBox="0 0 24 24"><path d="m2 19 6-10 3 4 4-9 7 15H2Z"/></symbol>
+    <symbol id="track" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.8"/><circle cx="19" cy="6" r="2.8"/><path d="M8 18h9a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9"/></symbol>
+    <symbol id="speed" viewBox="0 0 24 24"><path d="M4 19a10 10 0 1 1 16 0H4Z M12 14l5-6 M5 10l1 1 M12 6v1"/><circle cx="12" cy="14" r="1.3"/></symbol>
+    <symbol id="map-icon" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2V5ZM8 3v15m8-12v15"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="runner" viewBox="0 0 24 24"><circle cx="15.5" cy="4" r="2"/><path d="m6 10 2.5-3.5L14 8l2 4h4m-7-4-3 6 5 2 1 5M3 19l4-1 2-3"/></symbol>
+    <symbol id="bike" viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 4-7h7l-5 7H5m6 0L8 6H6m13 10L15 5h3"/></symbol>
+    <symbol id="motor" viewBox="0 0 24 24"><circle cx="5" cy="16" r="3.8"/><circle cx="19" cy="16" r="3.8"/><path d="m19 16-4-10h-3m4 3h-6l-2 2-6-2m3 7h6l5-6m2-3 2 2h-2"/></symbol>
+    <symbol id="car" viewBox="0 0 24 24"><path d="M3 17v-5l3-7h12l3 7v5H3ZM4 10h16M6 13.5h2m8 0h2M5 17v2m14-2v2"/></symbol>
+  </svg>
+  <header class="site-header wrap">
+    <a class="brand" href="../index.html" aria-label="가마크래프트 홈"><img src="../images/brand-mark.png" width="31" height="39" alt=""><span>가마크래프트</span></a>
+    <nav id="nav" aria-label="페이지 메뉴">
+      <a href="#editors">편집기 연동</a><a href="#features">주요 기능</a><a href="#start">설치와 사용법</a><a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <a class="nav-cta" href="#download">다운로드 <svg aria-hidden="true"><use href="#down"/></svg></a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기"><span></span><span></span></button>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="lead">
+        <p class="eyebrow"><img src="assets/route-studio.svg" width="38" height="38" alt=""> GPX VIDEO OVERLAY</p>
+        <h1 id="title">ROUTE <span>STUDIO</span></h1>
+        <p class="pitch">지나온 길을 영상 위에.</p>
+        <p class="intro">운동 영상과 여행 브이로그에 GPX로 만든 지도와 속도를 더하세요. 멈춘 구간은 <a href="#editors">편집기 마커</a>로 옮길 수 있습니다.</p>
+        <div class="get">
+          <a class="cta" href="#download" data-download><svg aria-hidden="true"><use href="#down"/></svg>Windows용 무료 다운로드</a>
+          <p class="meta" data-version>Windows x64 · ZIP · 무료</p>
+          <a class="verify-link" href="#download-notice">서명 없는 베타 · 받은 파일 확인하기</a>
+        </div>
+      </div>
+      <figure class="demo">
+        <div class="activities" role="group" aria-label="활동별 합성 예시">
+          <button data-activity="cycling" aria-pressed="true"><svg aria-hidden="true"><use href="#bike"/></svg>자전거</button>
+          <button data-activity="running" aria-pressed="false"><svg aria-hidden="true"><use href="#runner"/></svg>러닝</button>
+          <button data-activity="motorcycle" aria-pressed="false"><svg aria-hidden="true"><use href="#motor"/></svg>오토바이</button>
+          <button data-activity="driving" aria-pressed="false"><svg aria-hidden="true"><use href="#car"/></svg>자동차 여행</button>
+        </div>
+        <div class="stage">
+          <img id="scene" src="assets/ride.webp" alt="서울의 물가를 따라 자전거길을 달리는 다섯 사람" width="1600" height="900" fetchpriority="high">
+          <div id="layers">
+            <img src="assets/stats.webp" alt="시속 21.5km, 이동 거리 1.39km" data-layer="stats">
+            <img src="assets/map.webp" alt="자전거 아이콘으로 현재 위치를 표시한 여의도 주변 지도" data-layer="map">
+            <img src="assets/overview.webp" alt="전체 경로의 지나온 길과 남은 길" data-layer="overview" hidden>
+            <img src="assets/elevation.webp" alt="고도 변화와 현재 위치" data-layer="elevation" hidden>
+          </div>
+          <button class="zoom" aria-label="합성 예시 크게 보기" data-zoom="demo"><svg aria-hidden="true"><use href="#pop"/></svg></button>
+        </div>
+        <div class="controls" aria-label="예제에서 표시할 항목" role="group">
+          <button data-toggle="stats" aria-pressed="true"><svg aria-hidden="true"><use href="#speed"/></svg>이동 기록</button>
+          <button data-toggle="map" aria-pressed="true"><svg aria-hidden="true"><use href="#map-icon"/></svg>경로 지도</button>
+          <button data-toggle="overview" aria-pressed="false"><svg aria-hidden="true"><use href="#track"/></svg>전체 경로</button>
+          <button data-toggle="elevation" aria-pressed="false"><svg aria-hidden="true"><use href="#slope"/></svg>고도</button>
+          <button id="original" aria-pressed="false"><svg aria-hidden="true"><use href="#photo"/></svg>원본<span> 보기</span></button>
+        </div>
+        <figcaption><span id="example" aria-live="polite">서울 여의도 · 자전거 예시</span><span id="map-credit"><span class="tile-credit" hidden><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · </span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></span></figcaption>
+      </figure>
+    </section>
+
+    <section class="block wrap" id="editors" aria-labelledby="edit-title">
+      <p class="section-id"><b>01</b> EDITING WORKFLOW</p>
+      <h2 id="edit-title">정지 구간을 편집기에서 바로 찾으세요.</h2>
+      <p class="subtitle">신호를 기다린 시간과 직접 잘라낸 구간을 타임라인에 표시합니다.</p>
+      <div class="walkthrough">
+        <figure>
+          <div class="session-box">
+          <video id="session" controls playsinline muted preload="metadata" poster="assets/session.webp" width="1440" height="900" aria-label="Route Studio 실제 편집 화면. 사진 위에서 재생한 뒤 정지 구간을 제외하고 구간을 지운 다음 투명 MOV 설정을 확인합니다.">
+            <source src="assets/session.mp4" type="video/mp4">
+          </video>
+          <button id="watch-session" hidden aria-label="실제 편집 화면 13초 재생"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4L20 12 6 20Z"/></svg>편집 과정 재생</span></button>
+          </div>
+          <figcaption><span>실제 편집 화면 · 13초 · 여의도 예제</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></figcaption>
+        </figure>
+        <div class="chapters">
+          <h3>8분 기록을 6분 32초로</h3>
+          <p>원하는 단계부터 재생해 보세요.</p>
+          <button data-seek="0" aria-controls="session"><time>00:00</time><span>사진 위에서 배치 확인</span></button>
+          <button data-seek="3.5" aria-controls="session"><time>00:03</time><span>앞뒤 32초 트림 · 정지 18초 제외</span></button>
+          <button data-seek="7.1" aria-controls="session"><time>00:07</time><span>직접 선택한 38초 삭제</span></button>
+          <button data-seek="11" aria-controls="session"><time>00:11</time><span>투명 MOV 내보내기 설정</span></button>
+          <p>사진은 배치를 확인할 때만 쓰고, 오버레이만 영상으로 저장합니다.</p>
+        </div>
+      </div>
+      <section class="transfer" aria-labelledby="handoff-title">
+        <div class="editor-info">
+          <h3 id="handoff-title">편집기별 마커 샘플</h3>
+          <p><strong>프로젝트 → 구간 마커·CSV 내보내기</strong>에서 아래 형식을 선택하세요.</p>
+          <div class="nle" role="group" aria-label="편집기와 파일 형식">
+            <button data-nle="premiere" aria-pressed="true">Premiere Pro <b>XML</b></button>
+            <button data-nle="finalcut" aria-pressed="false">Final Cut Pro <b>FCPXML</b></button>
+            <button data-nle="resolve" aria-pressed="false">DaVinci Resolve <b>EDL</b></button>
+            <button data-nle="csv" aria-pressed="false">편집 구간표 <b>CSV</b></button>
+          </div>
+          <div class="sample-copy" aria-live="polite">
+            <h4 id="sample-title">새 시퀀스의 마커 5개</h4>
+            <p id="sample-text">프로젝트 열기로 XML을 열고, 마커가 표시된 시퀀스에 원본 영상을 놓으세요.</p>
+            <p id="sample-meta">원본 GPX 기준 · 30 fps · 시작 00:00:00:00</p>
+            <p id="premiere-check">Windows용 Adobe Premiere Pro 2026에서 마커 5개와 원본 시각 메모를 확인했습니다.</p>
+            <a class="sample-file" id="sample-link" href="markers/Yeouido.xml" download="Yeouido.xml"><svg aria-hidden="true"><use href="#down"/></svg><span>XML 샘플 받기</span></a>
+          </div>
+        </div>
+        <figure class="dialog-shot">
+          <button data-zoom="marker" aria-label="선택한 파일 형식의 실제 내보내기 창 크게 보기"><img id="export-image" loading="lazy" src="assets/premiere.webp" alt="Premiere Pro용 XML을 선택한 Route Studio의 마커 내보내기 창"></button>
+          <figcaption>Route Studio 내보내기 창 · 눌러서 확대</figcaption>
+        </figure>
+      </section>
+      <p class="timing-note">촬영과 기록을 함께 시작했다면 <strong>원본 GPX 기준</strong>을, 트림과 배속을 반영하려면 <strong>편집 후 기준</strong>을 고르세요. 영상은 편집기에서 직접 자릅니다.</p>
+    </section>
+
+    <section class="block wrap" id="features" aria-labelledby="features-title">
+      <p class="section-id"><b>02</b> FEATURES</p>
+      <h2 id="features-title">내 영상에 어울리는 정보만.</h2>
+      <div class="features">
+        <div class="choices">
+          <details open name="feature" data-image="mapview" data-alt="주행 방향을 따라가는 여의도 입체 지도와 속도, 경사도, 고도 프로필">
+            <summary>굽은 길을 따라 회전하는 지도</summary>
+            <p>지도 기울기와 방향을 정하고, 내 위치를 자전거나 오토바이 아이콘으로 표시하세요.</p>
+          </details>
+          <details name="feature" data-image="full-route" data-alt="전체 경로와 주변 도로 지도를 동시에 배치한 실제 편집기 화면">
+            <summary>전체 코스와 지금 위치를 한 화면에</summary>
+            <p>전체 코스와 주변 지도를 함께 띄우고 크기와 아이콘을 따로 설정하세요.</p>
+          </details>
+          <details name="feature" data-image="pins" data-alt="여의도 지도에 출발 지점과 카페, 사진 명소를 추가하는 핀 편집기">
+            <summary>여행지 핀과 자전거 인증센터</summary>
+            <p>여행 브이로그에 들른 카페와 전망대를 핀으로 남기세요. 자전거 국토종주 13개 노선의 인증 지점 85곳도 표시할 수 있습니다.</p>
+          </details>
+          <details name="feature" data-image="trimmed" data-alt="여의도 GPX에서 두 번의 정지와 직접 선택한 구간을 제외한 타임라인">
+            <summary>러닝 중 신호 대기 한 번에 제외</summary>
+            <p>속도와 최소 정지 시간을 정해 멈춘 구간을 건너뛰거나 마커로만 남기세요.</p>
+          </details>
+          <details name="feature" data-image="style" data-alt="경사도에 따라 경로 색이 달라지고 고도 변화가 그래프로 보이는 편집 화면">
+            <summary>등산길의 오르막과 내리막을 색으로</summary>
+            <p>고도가 담긴 GPX로 높이 변화를 그래프로 보여주고, 경사에 따라 길의 색을 바꾸세요.</p>
+          </details>
+        </div>
+        <figure class="shot">
+          <button type="button" data-zoom="feature" aria-label="편집기 화면 크게 보기">
+            <img id="app-image" src="assets/mapview.webp" loading="lazy" width="1430" height="920" alt="여의도 입체 지도와 주행 정보가 보이는 Route Studio 편집기">
+            <span class="zoom"><svg aria-hidden="true"><use href="#pop"/></svg></span>
+          </button>
+          <figcaption>Route Studio 편집기 <span>여의도 예제 프로젝트</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block wrap" id="start" aria-labelledby="start-title">
+      <p class="section-id"><b>03</b> GET STARTED</p>
+      <h2 id="start-title">여의도 예제로 첫 영상 만들기</h2>
+      <p class="subtitle">내 GPX가 없어도 앱에 담긴 8분짜리 경로로 시작할 수 있습니다.</p>
+      <ol class="steps">
+        <li id="first-step"><h3>압축 풀고 실행하기</h3><p><a href="#download-notice">ZIP을 확인</a>한 뒤 압축을 모두 풀고 <strong>RouteStudio.exe</strong>를 여세요. MOV나 MP4가 필요하면 첫 화면에서 FFmpeg를 받으세요.</p></li>
+        <li><h3>지도와 이동 기록 고르기</h3><p><strong>레이어</strong>에서 속도나 전체 경로를 켜고 미리보기에서 끌어 옮기세요. 내 GPX를 열었다면 <strong>지도</strong>에서 주변 지도를 받으세요.</p></li>
+        <li><h3>영상 위에 올리기</h3><p>원본과 같은 해상도와 프레임 속도로 내보내세요. 편집기에서 원본 위 트랙에 오버레이를 놓고 출발 시점을 맞추세요.</p></li>
+      </ol>
+      <section class="presets" id="presets" aria-labelledby="presets-title">
+        <h3 id="presets-title">활동별 프리셋 받기</h3>
+        <p><strong>프로젝트 → 설정 불러오기…</strong>에서 JSON을 열면 사진 속 배치와 영상 설정(1080p · 30 fps · 투명 MOV)이 적용됩니다. 내 경로와 편집 구간, 핀은 유지됩니다.</p>
+        <div class="preset-links">
+          <a href="presets/route-studio-running.json" download><svg aria-hidden="true"><use href="#runner"/></svg>러닝<svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a href="presets/route-studio-cycling.json" download><svg aria-hidden="true"><use href="#bike"/></svg>자전거<svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a href="presets/route-studio-motorcycle.json" download><svg aria-hidden="true"><use href="#motor"/></svg>오토바이<svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a href="presets/route-studio-driving.json" download><svg aria-hidden="true"><use href="#car"/></svg>자동차 여행<svg aria-hidden="true"><use href="#down"/></svg></a>
+        </div>
+      </section>
+      <section class="lesson" aria-labelledby="lesson-title">
+        <figure>
+          <div class="player">
+            <video controls playsinline muted preload="metadata" poster="assets/lesson.webp" width="1280" height="720" aria-label="여의도 예제의 36초부터 68초까지 8배속으로 재생한 오버레이. 인증센터 앞에서 속도가 0이 되었다가 다시 움직입니다.">
+              <source src="assets/lesson.mp4" type="video/mp4">
+            </video>
+            <button hidden id="play" aria-label="4초 예제 영상 재생"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4L20 12 6 20Z"/></svg>4초 재생</span></button>
+          </div>
+          <figcaption><span>체크무늬는 투명한 부분입니다.</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></figcaption>
+        </figure>
+        <div>
+          <h3 id="lesson-title">32초의 주행을 4초로</h3>
+          <p>여의도 인증센터에 잠시 멈췄다 출발하는 장면입니다. 예제에서 <strong>정지 구간 제외</strong>를 끄고 다음 값으로 설정해 보세요.</p>
+          <p><strong>영상 설정 → 내보낼 GPX 구간</strong>에서 시작에 <b>36</b>, 종료에 <b>68</b>을 입력하고 재생 버튼 오른쪽의 배속을 <b>8</b>로 바꾸세요.</p>
+          <p>지도에 인증센터가 보이지 않으면 <strong>지도 → 지형 · 시설 → 국토종주 인증센터</strong>를 켜세요.</p>
+        </div>
+      </section>
+      <div class="formats">
+        <div class="format-shot"><h3>어떤 형식이 좋을까요?</h3><button data-zoom="estimate" aria-label="실제 영상 내보내기 확인 창 확대"><img src="assets/estimate.webp" loading="lazy" alt="6분 32초 예제의 프레임 수, 예상 용량과 제외한 시간을 보여주는 앱 화면"></button></div>
+        <dl>
+          <div><dt>투명 MOV <em>추천</em></dt><dd>ProRes 4444의 알파 채널을 지원하는 편집기라면 원본 영상 위에 바로 올리세요. 작은 글씨와 가는 지도 선이 또렷합니다.</dd></div>
+          <div><dt>초록 배경 MP4</dt><dd>파일을 작게 만들고 싶을 때 쓰세요. 편집기에서 크로마 키 효과로 초록색 배경을 제거합니다.</dd></div>
+          <div><dt>투명 PNG 시퀀스</dt><dd>FFmpeg 없이 투명한 프레임을 저장합니다. 편집기에서 첫 파일을 이미지 시퀀스로 가져오고 프레임 속도를 맞추세요.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block wrap faq" id="faq" aria-labelledby="faq-title">
+      <div><p class="section-id"><b>04</b> FAQ</p><h2 id="faq-title">자주 묻는 질문</h2></div>
+      <div>
+        <details><summary>무료로 사용할 수 있나요?</summary><p>네. 회원가입 없이 모든 편집 기능과 영상 내보내기를 무료로 쓸 수 있습니다.</p></details>
+        <details><summary>스마트워치나 스마트폰으로 기록한 경로도 쓸 수 있나요?</summary><p>기록 앱에서 위치와 시간이 담긴 GPX를 내보내 PC에서 여세요. 고도와 경사도를 표시하려면 높이 정보도 필요합니다.</p></details>
+        <details><summary>GPX 기록은 외부로 전송되나요?</summary><p>GPX 파일과 시간 기록은 PC에서 처리합니다. 주변 지도를 받을 때는 조회 범위와 선택한 지도 항목을 외부 지도 서버로 보내므로 이동 지역을 추정할 수 있습니다. 앱 설정에서 서버와 캐시 저장 여부를 바꾸거나 캐시를 지울 수 있습니다.</p><p><strong>.routeproj</strong>에는 원본 GPX, 지도, 핀, 편집 내용과 선택한 미리보기 사진이 포함됩니다. 다른 사람에게 보내기 전 출발지와 도착지 등 개인 정보가 있는지 확인하세요.</p></details>
+        <details><summary>카메라 영상도 자동으로 잘라 주나요?</summary><p>앱에서는 GPX 오버레이만 자릅니다. 원본 영상은 <a href="#editors">마커</a>를 참고해 편집기에서 자르세요.</p></details>
+        <details><summary>FFmpeg를 따로 설치해야 하나요?</summary><p>MOV와 MP4를 만들 때 필요합니다. 첫 실행 때나 <strong>앱 설정 → FFmpeg 관리</strong>에서 약 114MB를 받으세요. PNG 시퀀스는 바로 저장할 수 있습니다.</p></details>
+        <details><summary>지도가 들어간 영상을 공개하려면요?</summary><p>OpenStreetMap 데이터를 썼다면 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> 출처를 표시하세요. 지도가 주제가 아닌 영상은 엔딩 크레딧이나 영상 설명란에 출처와 함께 <strong>https://www.openstreetmap.org/copyright</strong>를 넣을 수 있습니다. <a href="https://osmfoundation.org/wiki/Licence/Attribution_Guidelines#TV,_film,_or_video_productions" target="_blank" rel="noopener">공식 표시 안내</a>와 앱 폴더의 <strong>MapData/NOTICE.txt</strong>에서 자세한 내용을 확인하세요.</p></details>
+      </div>
+    </section>
+
+    <section id="download" class="block wrap download" aria-labelledby="download-title">
+      <div>
+        <img src="assets/route-studio.svg" width="64" height="64" alt="">
+        <h2 id="download-title">Route Studio</h2>
+        <p>가마크래프트 배급 · Windows x64 · 한국어 / English</p>
+      </div>
+      <div class="file">
+        <a class="cta" data-download href="#download-notice"><svg aria-hidden="true"><use href="#down"/></svg>Windows용 무료 다운로드</a>
+        <p data-version class="meta">Windows x64 · ZIP</p>
+        <p class="notice" id="download-notice">이 ZIP의 실행 파일에는 코드 서명이 없습니다. Windows에서 게시자를 확인할 수 없거나 실행을 제한할 수 있습니다.</p>
+        <section id="verify-zip" aria-label="다운로드한 ZIP 확인">
+          <button id="pick-zip" type="button">받은 ZIP 파일 확인하기</button>
+          <input type="file" id="check-zip" accept=".zip,application/zip" hidden>
+          <span class="check-help">선택한 파일을 전송하지 않고 이 기기에서 SHA-256을 비교합니다. 게시자 인증과는 별개입니다.</span>
+          <output id="check-result" for="check-zip" aria-live="polite"></output>
+          <details class="integrity"><summary>파일 이름과 SHA-256 보기</summary><p id="filename"></p><code id="checksum"></code></details>
+        </section>
+        <noscript>다운로드 정보를 확인하려면 JavaScript를 켜 주세요.</noscript>
+      </div>
+    </section>
+    <section class="support wrap" id="support" hidden>
+      <div><h2>Route Studio 개발 후원</h2><p>후원은 자유입니다. 모든 기능을 누구나 무료로 쓸 수 있습니다.</p></div>
+      <a target="_blank" rel="noopener noreferrer">개발자 후원하기 ↗</a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div><b>© 가마크래프트</b><a href="privacy.html">개인정보 처리방침</a><a href="mailto:contact@gamacraft.com?subject=Route%20Studio">문의하기 ↗</a><a href="#top">맨 위로 ↑</a></div>
+    <p>사진 위의 경로와 수치는 Route Studio로 만든 예시로, 촬영 당시의 기록과 다릅니다.</p>
+    <p class="credits">사진 · <a href="https://unsplash.com/license">Unsplash</a> / <a href="https://www.pexels.com/license/">Pexels</a><br>
+      자전거 <a href="https://unsplash.com/photos/a-group-of-people-riding-bikes-down-a-road-next-to-a-river-QxRBg2LbjoE">Vau Kim</a> ·
+      러닝 <a href="https://www.pexels.com/photo/man-jogging-along-historic-wall-in-seoul-32073499/">Theodore Nguyen</a> ·
+      오토바이 <a href="https://unsplash.com/photos/scooter-on-dark-narrow-street-pWGIzA__WQ4">Julien</a> ·
+      자동차 여행 <a href="https://unsplash.com/photos/a-bridge-with-lights-at-night-UJkVOzI8wQo">sehoon ye</a> ·
+      편집 시연 <a href="https://unsplash.com/photos/a-person-bikes-near-the-city-waterfront-ckSlGnUqNjU">Dohyuk You</a>
+    </p>
+    <p>지도 데이터 <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · 일부 인증 지점 <a href="https://www.data.go.kr/data/3038533/fileData.do">행정안전부 자전거길 DB</a></p>
+  </footer>
+  <dialog aria-label="큰 미리보기">
+    <button class="close" aria-label="미리보기 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="viewer"></div>
+    <div class="credit"><span class="tile-credit" hidden><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · </span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+  </dialog>
+</body>
+</html>
