@@ -19,7 +19,7 @@
   const storeId = (release.storeId || "").trim().toUpperCase();
   const fromStore = !offline && /^[A-Z0-9]{12,14}$/.test(storeId);
   const zipUrl = offline ? offline.content + filename :
-    "https://github.com/gama-craft/gama-craft.github.io/releases/download/route-studio-v" + release.version + "/" + filename;
+    "https://github.com/gama-craft/gama-craft.github.io/releases/download/" + release.tag + "/" + filename;
   const info = fromStore ? "Windows x64  ·  무료" :
     "v" + release.version + " 베타  ·  Windows x64  ·  ZIP " + (release.bytes / 1e6).toFixed(1) + " MB";
   all("[data-version]").forEach(node => { node.textContent = info; });
@@ -76,7 +76,7 @@
       try {
         const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
         const hex = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2,"0")).join("");
-        if (hex === release.sha256) report("ok", "선택한 ZIP이 이 페이지의 v" + release.version + " 파일과 일치합니다.");
+        if (hex === release.sha256) report("ok", "선택한 ZIP이 이 페이지의 최신 배포 파일과 일치합니다.");
         else report("error", mismatch);
       } catch {
         report("error", "파일을 읽지 못했습니다. 다운로드가 끝났는지 확인하고 다시 선택하세요.");
