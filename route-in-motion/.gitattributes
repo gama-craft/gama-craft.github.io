@@ -1,0 +1,3 @@
+# Preserve marker line endings and preset data.
+markers/* binary
+presets/*.json text eol=lf

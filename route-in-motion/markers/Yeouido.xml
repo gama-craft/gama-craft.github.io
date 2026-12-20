@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xmeml>
+<xmeml version="5">
+  <sequence id="sequence-1">
+    <name>Route in Motion · 원본 GPX</name>
+    <duration>14400</duration>
+    <rate>
+      <timebase>30</timebase>
+      <ntsc>FALSE</ntsc>
+    </rate>
+    <timecode>
+      <rate>
+        <timebase>30</timebase>
+        <ntsc>FALSE</ntsc>
+      </rate>
+      <string>00:00:00:00</string>
+      <frame>0</frame>
+      <displayformat>NDF</displayformat>
+    </timecode>
+    <media>
+      <video>
+        <format>
+          <samplecharacteristics>
+            <rate>
+              <timebase>30</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <width>1920</width>
+            <height>1080</height>
+            <anamorphic>FALSE</anamorphic>
+            <pixelaspectratio>square</pixelaspectratio>
+            <fielddominance>none</fielddominance>
+          </samplecharacteristics>
+        </format>
+        <track />
+      </video>
+    </media>
+    <marker>
+      <name>트림</name>
+      <comment>GPX 00:00:00.000 – 00:00:12.000</comment>
+      <in>0</in>
+      <out>360</out>
+    </marker>
+    <marker>
+      <name>정지</name>
+      <comment>GPX 00:00:48.000 – 00:01:00.000</comment>
+      <in>1440</in>
+      <out>1800</out>
+    </marker>
+    <marker>
+      <name>직접 삭제</name>
+      <comment>GPX 00:01:25.000 – 00:02:03.000</comment>
+      <in>2550</in>
+      <out>3690</out>
+    </marker>
+    <marker>
+      <name>정지</name>
+      <comment>GPX 00:05:18.000 – 00:05:24.000</comment>
+      <in>9540</in>
+      <out>9720</out>
+    </marker>
+    <marker>
+      <name>트림</name>
+      <comment>GPX 00:07:40.000 – 00:08:00.000</comment>
+      <in>13800</in>
+      <out>14400</out>
+    </marker>
+  </sequence>
+</xmeml>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Route in Motion</title>
+  <path id="tile" fill="#FF5C1A" d="M32 0H96C115 0 128 13 128 32V96C128 115 115 128 96 128H32C13 128 0 115 0 96V32C0 13 13 0 32 0Z"/>
+  <path id="frame" fill="#161514" d="M13 43Q13 26 30 26H52L67 40C76 48 74 54 62 60L40 70C25 77 21 90 29 102Q13 101 13 85Z M78 26H98Q115 26 115 43V85Q115 102 98 102H55C44 96 44 89 56 83L78 72C98 62 102 47 78 26Z"/>
+</svg>
