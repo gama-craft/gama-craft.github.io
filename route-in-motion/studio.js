@@ -236,21 +236,14 @@
     try { await session.play(); } catch { session.controls=true; }
   }));
 
-  const sourceTiming = "원본 GPX 기준 · 30 fps · 시작 00:00:00:00";
-  const samples = {
-    premiere: ["xml","새 시퀀스의 마커 5개","프로젝트 열기로 XML을 열고, 마커가 표시된 시퀀스에 원본 영상을 놓으세요.",sourceTiming],
-    finalcut: ["fcpxml","빈 클립의 시작점 마커 5개","파일 → 가져오기 → XML로 열고 빈 클립 위에 영상을 연결하세요. 마커 메모에 각 구간의 시작과 종료 시각이 있습니다.",sourceTiming],
-    resolve: ["edl","기존 타임라인의 마커 5개","미디어 풀에서 타임라인을 우클릭하고 Timelines → Import → Timeline Markers from EDL을 선택하세요. 예제와 같은 프레임 속도와 시작 타임코드를 사용하세요.","원본 GPX 기준 · 30 fps NDF · 시작 01:00:00:00"],
-    csv: ["csv","원본과 편집 후 시간을 한 줄씩 비교","사용한 4개 구간과 제외한 3개 구간을 비교하세요. 원본 2분 3초는 편집 후 1분 1초에 이어집니다.","편집 구간표 · 7개 구간 · 편집 후 6분 32초"]
-  };
+  const markerExtensions = {premiere:"xml", finalcut:"fcpxml", resolve:"edl", csv:"csv"};
+  const editorButtons = all("[data-nle]");
+  const samplePanels = all("[data-sample]");
   function selectEditor(button) {
     const id = button.dataset.nle;
-    const [ext,title,body,meta] = samples[id];
-    all("[data-nle]").forEach(el=>el.setAttribute("aria-pressed", String(el===button)));
-    $("#sample-title").textContent = title;
-    $("#sample-text").textContent = body;
-    $("#sample-meta").textContent = meta;
-    $("#premiere-check").hidden = id !== "premiere";
+    const ext = markerExtensions[id];
+    editorButtons.forEach(editor => editor.setAttribute("aria-pressed", String(editor === button)));
+    samplePanels.forEach(panel => panel.setAttribute("aria-hidden", String(panel.dataset.sample !== id)));
     const link = $("#sample-link");
     link.download = "Yeouido." + ext;
     link.href = (offline && window.localSamples?.[ext]) || "markers/" + link.download;
@@ -258,7 +251,7 @@
     $("#export-image").src = "assets/" + id + ".webp";
     $("#export-image").alt = "Route in Motion 내보내기 창 · " + button.textContent;
   }
-  all("[data-nle]").forEach(button=>button.addEventListener("click",()=>selectEditor(button)));
+  editorButtons.forEach(button => button.addEventListener("click", () => selectEditor(button)));
   selectEditor($("[data-nle=premiere]"));
   const watch = $("#watch-session");
   session.controls = false;

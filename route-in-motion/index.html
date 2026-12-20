@@ -19,10 +19,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/route-in-motion.svg" type="image/svg+xml">
   <link rel="preload" href="assets/ride.webp" as="image">
-  <link rel="stylesheet" href="studio.css?v=gpx-faq">
+  <link rel="stylesheet" href="studio.css?v=marker-layout">
   <link rel="stylesheet" href="../back-to-top.css">
   <script defer src="release.js?v=1.17.0"></script>
-  <script defer src="studio.js?v=1.17.0"></script>
+  <script defer src="studio.js?v=marker-layout"></script>
   <script defer src="../back-to-top.js"></script>
 </head>
 <body id="top" tabindex="-1">
@@ -125,10 +125,27 @@
             <button data-nle="csv" aria-pressed="false">편집 구간표 <b>CSV</b></button>
           </div>
           <div class="sample-copy" aria-live="polite">
-            <h4 id="sample-title">새 시퀀스의 마커 5개</h4>
-            <p id="sample-text">프로젝트 열기로 XML을 열고, 마커가 표시된 시퀀스에 원본 영상을 놓으세요.</p>
-            <p id="sample-meta">원본 GPX 기준 · 30 fps · 시작 00:00:00:00</p>
-            <p id="premiere-check">Windows용 Adobe Premiere Pro 2026에서 마커 5개와 원본 시각 메모를 확인했습니다.</p>
+            <div class="sample-details" data-sample="premiere" aria-hidden="false">
+              <h4>새 시퀀스의 마커 5개</h4>
+              <p>프로젝트 열기로 XML을 열고, 마커가 표시된 시퀀스에 원본 영상을 놓으세요.</p>
+              <p class="sample-meta">원본 GPX 기준 · 30 fps · 시작 00:00:00:00</p>
+              <p id="premiere-check">Windows용 Adobe Premiere Pro 2026에서 마커 5개와 원본 시각 메모를 확인했습니다.</p>
+            </div>
+            <div class="sample-details" data-sample="finalcut" aria-hidden="true">
+              <h4>빈 클립의 시작점 마커 5개</h4>
+              <p>파일 → 가져오기 → XML로 열고 빈 클립 위에 영상을 연결하세요. 마커 메모에 각 구간의 시작과 종료 시각이 있습니다.</p>
+              <p class="sample-meta">원본 GPX 기준 · 30 fps · 시작 00:00:00:00</p>
+            </div>
+            <div class="sample-details" data-sample="resolve" aria-hidden="true">
+              <h4>기존 타임라인의 마커 5개</h4>
+              <p>미디어 풀에서 타임라인을 우클릭하고 Timelines → Import → Timeline Markers from EDL을 선택하세요. 예제와 같은 프레임 속도와 시작 타임코드를 사용하세요.</p>
+              <p class="sample-meta">원본 GPX 기준 · 30 fps NDF · 시작 01:00:00:00</p>
+            </div>
+            <div class="sample-details" data-sample="csv" aria-hidden="true">
+              <h4>원본과 편집 후 시간을 한 줄씩 비교</h4>
+              <p>사용한 4개 구간과 제외한 3개 구간을 비교하세요. 원본 2분 3초는 편집 후 1분 1초에 이어집니다.</p>
+              <p class="sample-meta">편집 구간표 · 7개 구간 · 편집 후 6분 32초</p>
+            </div>
             <a class="sample-file" id="sample-link" href="markers/Yeouido.xml" download="Yeouido.xml"><svg aria-hidden="true"><use href="#down"/></svg><span>XML 샘플 받기</span></a>
           </div>
         </div>
