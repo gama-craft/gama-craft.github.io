@@ -218,19 +218,18 @@ em{font-size:12px;display:inline-block;margin-left:4px;color:var(--soft);font-st
 .download h2{font:900 calc(clamp(52px,6vw,98px) * var(--fit))/1 var(--display);text-transform:uppercase;letter-spacing:-.018em;margin:20px 0 14px}
 .file{max-width:515px}
 .file .meta{text-align:left}
-.download .file .notice{margin-top:20px;font-size:14px;line-height:1.7}
-#verify-zip{margin-top:15px}
+.download .file .notice{margin-top:14px;font-size:14px;line-height:1.7}
 #pick-zip{display:inline-flex;font-weight:650;font-size:14px;border:1px solid #65655f;border-radius:8px;padding:10px 15px;align-items:center}
 #pick-zip:hover{border-color:var(--orange)}
 .check-help,#check-result{display:block;color:var(--muted);font-size:13px;margin-top:10px}
 #check-result:empty{display:none}
 #check-result[data-status="error"]{color:#ffa984}
 #check-result[data-status="ok"]{color:#8ce4b0}
-.integrity code{display:block;overflow-wrap:anywhere}
-.integrity{border:none;margin-top:12px}
+.integrity{border:none;margin-top:5px}
 .integrity summary{font-size:14px;padding:7px 0;justify-content:flex-start;gap:10px;color:#c6c5bf}
 .integrity summary::after{height:11px;width:11px}
-.integrity p,.integrity code{font:13px/1.65 Consolas,monospace;color:var(--muted);padding:0;margin:5px 0 0;word-break:break-all}
+.hash-label{display:block;color:var(--muted);font-size:12px;margin-top:12px}
+.integrity code{display:block;font:13px/1.65 Consolas,monospace;color:var(--muted);word-break:break-all}
 .support,.support a{display:flex;align-items:center;justify-content:space-between}
 .support{border-top:1px solid var(--line);padding:40px 0;gap:24px}
 .support h2{font-size:24px;margin-bottom:12px}

@@ -35,10 +35,9 @@
   });
   if (fromStore) {
     $(".verify-link").hidden = $("#verify-zip").hidden = true;
-    $("#download-notice").textContent = "Microsoft Store에서 가마크래프트가 배포하는 Route in Motion 앱을 설치하세요. MOV와 MP4 내보내기에는 FFmpeg를 별도로 받습니다.";
+    $("#download-notice").hidden = true;
     $("#install-step").textContent = "Microsoft Store에서 앱을 설치하고 실행하세요.";
   } else {
-    $("#filename").textContent = filename;
     $("#checksum").textContent = release.sha256;
     setupFileCheck();
     if (location.protocol === "file:" && !offline) {
@@ -60,7 +59,6 @@
     };
     if (!window.crypto?.subtle) {
       pick.hidden = $(".check-help").hidden = true;
-      $(".integrity").open = true;
       report("info", "이 브라우저에서는 직접 비교할 수 없습니다. 아래 SHA-256을 확인하세요.");
       return;
     }
