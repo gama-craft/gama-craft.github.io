@@ -1,0 +1,27 @@
+name: Route in Motion download history
+
+on:
+  schedule:
+    - cron: "17 15 * * *" # 00:17 in Korea
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: route-download-history
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - run: python3 scripts/route-download-history.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
