@@ -26,9 +26,11 @@
   <link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=972e41893fe3">
+  <link rel="stylesheet" href="back-to-top.css">
   <script src="app.js?v=37714169e547" defer></script>
+  <script src="back-to-top.js" defer></script>
 </head>
-<body id="top">
+<body id="top" tabindex="-1">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
@@ -135,6 +137,10 @@
       <a href="#top">맨 위로 <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </footer>
+
+  <a class="back-to-top" href="#top" aria-label="맨 위로 가기" title="맨 위로 가기" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+  </a>
 
   <dialog id="city-detail" aria-labelledby="city-title">
     <form method="dialog">

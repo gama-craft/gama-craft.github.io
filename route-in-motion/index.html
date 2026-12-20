@@ -20,10 +20,12 @@
   <link rel="icon" href="assets/route-in-motion.svg" type="image/svg+xml">
   <link rel="preload" href="assets/ride.webp" as="image">
   <link rel="stylesheet" href="studio.css?v=gpx-faq">
+  <link rel="stylesheet" href="../back-to-top.css">
   <script defer src="release.js?v=1.17.0"></script>
   <script defer src="studio.js?v=1.17.0"></script>
+  <script defer src="../back-to-top.js"></script>
 </head>
-<body id="top">
+<body id="top" tabindex="-1">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
@@ -281,6 +283,9 @@
     </p>
     <p>지도 데이터 <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · 일부 인증 지점 <a href="https://www.data.go.kr/data/3038533/fileData.do">행정안전부 자전거길 DB</a></p>
   </footer>
+  <a class="back-to-top" href="#top" aria-label="맨 위로 가기" title="맨 위로 가기" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+  </a>
   <dialog aria-label="큰 미리보기">
     <button class="close" aria-label="미리보기 닫기"><svg aria-hidden="true"><use href="#close"/></svg></button>
     <div class="viewer"></div>
