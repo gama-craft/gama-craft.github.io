@@ -35,9 +35,8 @@
   });
   if (fromStore) {
     $(".verify-link").hidden = $("#verify-zip").hidden = true;
-    $("#download-notice").textContent = "Microsoft Store에서 가마크래프트가 배포하는 Route in Motion를 설치하세요. MOV와 MP4 내보내기에는 FFmpeg를 별도로 받습니다.";
-    $("#first-step h3").textContent = "스토어에서 설치하기";
-    $("#first-step p").textContent = "Microsoft Store에서 설치한 뒤 Route in Motion를 여세요. 언어를 고르고, MOV나 MP4를 만들려면 첫 화면에서 FFmpeg 받기를 선택하세요.";
+    $("#download-notice").textContent = "Microsoft Store에서 가마크래프트가 배포하는 Route in Motion 앱을 설치하세요. MOV와 MP4 내보내기에는 FFmpeg를 별도로 받습니다.";
+    $("#install-step").textContent = "Microsoft Store에서 앱을 설치하고 실행하세요.";
   } else {
     $("#filename").textContent = filename;
     $("#checksum").textContent = release.sha256;
@@ -258,7 +257,6 @@
   watch.hidden = false;
   watch.addEventListener("click",()=>chapters[0].click());
   session.addEventListener("play",()=>{
-    $(".lesson video").pause();
     watch.hidden = true;
     session.controls = true;
   });
@@ -267,23 +265,6 @@
     watch.hidden = false;
     session.currentTime = 0;
   });
-  $(".lesson video").addEventListener("play",()=>session.pause());
-
-  const lesson = $(".lesson video");
-  const play = $("#play");
-  function showPoster() {
-    lesson.controls = false;
-    play.hidden = false;
-  }
-  showPoster();
-  play.addEventListener("click", async () => {
-    play.hidden = true;
-    lesson.controls = true;
-    lesson.focus({ preventScroll: true });
-    try { await lesson.play(); }
-    catch { showPoster(); }
-  });
-  lesson.addEventListener("ended", showPoster);
 
   const viewer = $("dialog");
   const content = $(".viewer");

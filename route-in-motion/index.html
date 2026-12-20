@@ -19,10 +19,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/route-in-motion.svg" type="image/svg+xml">
   <link rel="preload" href="assets/ride.webp" as="image">
-  <link rel="stylesheet" href="studio.css?v=sticky-section-nav">
+  <link rel="stylesheet" href="studio.css?v=gpx-quick-start">
   <link rel="stylesheet" href="../back-to-top.css">
   <script defer src="release.js?v=1.17.0"></script>
-  <script defer src="studio.js?v=sticky-section-nav"></script>
+  <script defer src="studio.js?v=gpx-quick-start"></script>
   <script defer src="../back-to-top.js"></script>
 </head>
 <body id="top" tabindex="-1">
@@ -197,16 +197,15 @@
 
     <section class="block wrap" id="start" aria-labelledby="start-title">
       <p class="section-id"><b>03</b> GET STARTED</p>
-      <h2 id="start-title">여의도 예제로 첫 영상 만들기</h2>
-      <p class="subtitle">내 GPX가 없어도 앱에 담긴 8분짜리 경로로 시작할 수 있습니다.</p>
+      <h2 id="start-title">GPX 오버레이 사용법</h2>
       <ol class="steps">
-        <li id="first-step"><h3>압축 풀고 실행하기</h3><p><a href="#download-notice">ZIP을 확인</a>한 뒤 압축을 모두 풀고 <strong>RouteInMotion.exe</strong>를 여세요. MOV나 MP4가 필요하면 첫 화면에서 FFmpeg를 받으세요.</p></li>
-        <li><h3>지도와 이동 기록 고르기</h3><p><strong>레이어</strong>에서 속도나 전체 경로를 켜고 미리보기에서 끌어 옮기세요. 내 GPX를 열었다면 <strong>지도</strong>에서 주변 지도를 받으세요.</p></li>
-        <li><h3>영상 위에 올리기</h3><p>원본과 같은 해상도와 프레임 속도로 내보내세요. 편집기에서 원본 위 트랙에 오버레이를 놓고 출발 시점을 맞추세요.</p></li>
+        <li><h3>GPX 열기</h3><p><span id="install-step"><a href="#download-notice">ZIP을 확인</a>하고 압축을 모두 푼 뒤 <strong>RouteInMotion.exe</strong>를 실행하세요.</span> 앱의 <strong>열기</strong>에서 내 GPX를 선택하세요. <a href="#gpx-export">기록 앱에서 GPX를 받는 방법</a></p></li>
+        <li><h3>표시 항목과 구간 정하기</h3><p><strong>레이어</strong>에서 지도, 속도, 거리 등 필요한 항목을 켜고 미리보기에서 위치를 조절하세요. 지도가 필요하면 <strong>지도 → 주변 지도 받기</strong>를 누르세요. 타임라인에서 영상에 쓸 시작점과 끝점을 정하세요.</p></li>
+        <li><h3>오버레이를 영상 위에 올리기</h3><p><strong>영상 설정</strong>에서 해상도와 프레임 속도를 원본 영상에 맞추고, <strong>영상 내보내기</strong>를 누르세요. 편집기에서 원본보다 위쪽 트랙에 오버레이를 놓고 영상과 GPX의 시작 시점을 맞추세요. MOV나 MP4에 필요한 <a href="#ffmpeg-guide">FFmpeg 받는 방법</a>도 확인할 수 있습니다.</p></li>
       </ol>
       <section class="presets" id="presets" aria-labelledby="presets-title">
         <h3 id="presets-title">활동별 프리셋 받기</h3>
-        <p><strong>프로젝트 → 설정 불러오기…</strong>에서 JSON을 열면 사진 속 배치와 영상 설정(1080p · 30 fps · 투명 MOV)이 적용됩니다. 내 경로와 편집 구간, 핀은 유지됩니다.</p>
+        <p><strong>프로젝트 → 설정 불러오기…</strong>에서 JSON을 열면 활동별 레이어 배치와 영상 설정(1080p · 30 fps · 투명 MOV)이 적용됩니다. 내 경로와 편집 구간, 핀은 유지됩니다.</p>
         <div class="preset-links">
           <a href="presets/route-in-motion-running.json" download><svg aria-hidden="true"><use href="#runner"/></svg>러닝<svg aria-hidden="true"><use href="#down"/></svg></a>
           <a href="presets/route-in-motion-cycling.json" download><svg aria-hidden="true"><use href="#bike"/></svg>자전거<svg aria-hidden="true"><use href="#down"/></svg></a>
@@ -214,26 +213,9 @@
           <a href="presets/route-in-motion-driving.json" download><svg aria-hidden="true"><use href="#car"/></svg>자동차 여행<svg aria-hidden="true"><use href="#down"/></svg></a>
         </div>
       </section>
-      <section class="lesson" aria-labelledby="lesson-title">
-        <figure>
-          <div class="player">
-            <video controls playsinline muted preload="metadata" poster="assets/lesson.webp" width="1280" height="720" aria-label="여의도 예제의 36초부터 68초까지 8배속으로 재생한 오버레이. 인증센터 앞에서 속도가 0이 되었다가 다시 움직입니다.">
-              <source src="assets/lesson.mp4" type="video/mp4">
-            </video>
-            <button hidden id="play" aria-label="4초 예제 영상 재생"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4L20 12 6 20Z"/></svg>4초 재생</span></button>
-          </div>
-          <figcaption><span>체크무늬는 투명한 부분입니다.</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></figcaption>
-        </figure>
-        <div>
-          <h3 id="lesson-title">32초의 주행을 4초로</h3>
-          <p>여의도 인증센터에 잠시 멈췄다 출발하는 장면입니다. 예제에서 <strong>정지 구간 제외</strong>를 끄고 다음 값으로 설정해 보세요.</p>
-          <p><strong>영상 설정 → 내보낼 GPX 구간</strong>에서 시작에 <b>36</b>, 종료에 <b>68</b>을 입력하고 재생 버튼 오른쪽의 배속을 <b>8</b>로 바꾸세요.</p>
-          <p>지도에 인증센터가 보이지 않으면 <strong>지도 → 지형 · 시설 → 국토종주 인증센터</strong>를 켜세요.</p>
-        </div>
-      </section>
       <section class="formats" aria-labelledby="formats-title">
         <h3 id="formats-title">어떤 형식이 좋을까요?</h3>
-        <div class="format-shot"><button data-zoom="estimate" aria-label="실제 영상 내보내기 확인 창 확대"><img src="assets/estimate.webp" width="480" height="359" loading="lazy" alt="6분 32초 예제의 프레임 수, 예상 용량과 제외한 시간을 보여주는 앱 화면"></button></div>
+        <div class="format-shot"><button data-zoom="estimate" aria-label="실제 영상 내보내기 확인 창 확대"><img src="assets/estimate.webp" width="480" height="359" loading="lazy" alt="영상 길이, 프레임 수, 예상 용량, 제외한 시간을 보여주는 앱 화면"></button></div>
         <dl>
           <div><dt>투명 MOV <em>추천</em></dt><dd>ProRes 4444의 알파 채널을 지원하는 편집기라면 원본 영상 위에 바로 올리세요. 작은 글씨와 가는 지도 선이 또렷합니다.</dd></div>
           <div><dt>초록 배경 MP4</dt><dd>파일을 작게 만들고 싶을 때 쓰세요. 편집기에서 크로마 키 효과로 초록색 배경을 제거합니다.</dd></div>
@@ -261,7 +243,7 @@
         </details>
         <details><summary>GPX 기록은 외부로 전송되나요?</summary><p>GPX 파일과 시간 기록은 PC에서 처리합니다. 주변 지도를 받을 때는 조회 범위와 선택한 지도 항목을 외부 지도 서버로 보내므로 이동 지역을 추정할 수 있습니다. 앱 설정에서 서버와 캐시 저장 여부를 바꾸거나 캐시를 지울 수 있습니다.</p><p><strong>.routeproj</strong>에는 원본 GPX, 지도, 핀, 편집 내용과 선택한 미리보기 사진이 포함됩니다. 다른 사람에게 보내기 전 출발지와 도착지 등 개인 정보가 있는지 확인하세요.</p></details>
         <details><summary>카메라 영상도 자동으로 잘라 주나요?</summary><p>앱에서는 GPX 오버레이만 자릅니다. 원본 영상은 <a href="#editors">마커</a>를 참고해 편집기에서 자르세요.</p></details>
-        <details><summary>FFmpeg를 따로 설치해야 하나요?</summary><p>MOV와 MP4를 만들 때 필요합니다. 첫 실행 때나 <strong>앱 설정 → FFmpeg 관리</strong>에서 약 114MB를 받으세요. PNG 시퀀스는 바로 저장할 수 있습니다.</p></details>
+        <details><summary>FFmpeg를 따로 설치해야 하나요?</summary><p id="ffmpeg-guide">MOV와 MP4를 만들 때 필요합니다. 첫 실행 때나 <strong>앱 설정 → FFmpeg 관리</strong>에서 약 114MB를 받으세요. PNG 시퀀스는 바로 저장할 수 있습니다.</p></details>
         <details><summary>지도가 들어간 영상을 공개하려면요?</summary><p>OpenStreetMap 데이터를 썼다면 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> 출처를 표시하세요. 지도가 주제가 아닌 영상은 엔딩 크레딧이나 영상 설명란에 출처와 함께 <strong>https://www.openstreetmap.org/copyright</strong>를 넣을 수 있습니다. <a href="https://osmfoundation.org/wiki/Licence/Attribution_Guidelines#TV,_film,_or_video_productions" target="_blank" rel="noopener">공식 표시 안내</a>와 앱 폴더의 <strong>MapData/NOTICE.txt</strong>에서 자세한 내용을 확인하세요.</p></details>
       </div>
     </section>
