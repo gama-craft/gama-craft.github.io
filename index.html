@@ -25,9 +25,10 @@
   <link rel="apple-touch-icon" href="images/favicon-brand.png" sizes="180x180">
   <link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=972e41893fe3">
+  <link rel="stylesheet" href="site-layout.css?v=ae55f0046e01">
+  <link rel="stylesheet" href="styles.css?v=df2d275b03b1">
   <link rel="stylesheet" href="back-to-top.css">
-  <script src="app.js?v=37714169e547" defer></script>
+  <script src="app.js?v=ebd97e54506b" defer></script>
   <script src="back-to-top.js" defer></script>
 </head>
 <body id="top" tabindex="-1">
@@ -36,16 +37,16 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></symbol>
   </svg>
-  <header>
-    <div class="wrap bar">
-      <a class="brand" href="#top" aria-label="가마크래프트 홈">
-        <img src="images/brand-mark.png" width="222" height="279" alt=""><span>GAMA<br>CRAFT</span>
+  <header class="site-masthead">
+    <div class="wrap site-bar">
+      <a class="site-brand" href="#top" aria-label="가마크래프트 홈">
+        <img src="images/brand-mark.png" width="222" height="279" alt=""><span>가마크래프트</span>
       </a>
-      <a class="product" href="route-in-motion/">Route in Motion <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <button class="menu" type="button" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false">
+      <a class="site-action" href="route-in-motion/">Route in Motion <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button class="menu site-menu" type="button" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
       </button>
-      <nav id="nav" aria-label="주요 메뉴">
+      <nav id="nav" class="site-nav" aria-label="주요 메뉴">
         <a href="#work">제품과 기술</a>
         <a href="#about">스튜디오</a>
         <a href="#contact">문의</a>

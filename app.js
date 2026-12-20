@@ -17,7 +17,7 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
-matchMedia('(max-width: 700px)').addEventListener('change', () => setMenu(false));
+matchMedia('(max-width: 820px)').addEventListener('change', () => setMenu(false));
 
 const ticker = document.querySelector('.ticker');
 const track = ticker.querySelector('.ticker-track');

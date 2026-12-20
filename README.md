@@ -7,6 +7,7 @@ A static studio homepage and the Route in Motion product page. No build step is 
 Run `python -m http.server 4173 --bind 127.0.0.1` from this directory, then open http://127.0.0.1:4173.
 
 - `index.html`: page content and accessible navigation
+- `site-layout.css`: shared page width, sticky header, and company logo alignment
 - `styles.css`: responsive layout, graphics, and reduced-motion support
 - `app.js`: mobile navigation, scrolling banner controls, Unity comparison dialog, and email copy
 - `images/brand-mark.png`: supplied transparent logo
@@ -20,4 +21,4 @@ The contact link opens an email draft. The website does not send email.
 
 When changing `styles.css` or `app.js`, update its `?v=` value in `index.html` in the same commit. Use the first 12 characters of the file's SHA-256 hash with LF line endings so cached assets stay paired with the corresponding markup.
 
-The isolated `gamacraft-redline/` folder holds the private Sites deployment copy and its hosting manifest. When updating that copy, include `index.html`, `styles.css`, `app.js`, `preview.png`, `images/`, `fonts/`, and the `route-in-motion/` and `route-studio/` directories in `dist/`.
+The isolated `gamacraft-redline/` folder holds the private Sites deployment copy and its hosting manifest. When updating that copy, include `index.html`, `site-layout.css`, `styles.css`, `app.js`, `preview.png`, `images/`, `fonts/`, and the `route-in-motion/` and `route-studio/` directories in `dist/`.

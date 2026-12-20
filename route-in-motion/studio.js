@@ -100,7 +100,6 @@
   function setMenu(open) {
     menu.setAttribute("aria-expanded", String(open));
     menu.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
-    $("#nav").classList.toggle("open", open);
   }
   menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
   document.addEventListener("click", event => { if (!menu.contains(event.target)) setMenu(false); });
@@ -110,7 +109,7 @@
       menu.focus();
     }
   });
-  matchMedia("(min-width: 821px)").addEventListener("change", () => setMenu(false));
+  matchMedia("(max-width: 820px)").addEventListener("change", () => setMenu(false));
 
   // 이 예시에서는 같은 위치에 그려진 두 지도를 번갈아 보여 줍니다.
   const toggles = all("[data-toggle]");

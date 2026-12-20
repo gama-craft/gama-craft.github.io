@@ -1,12 +1,4 @@
 @font-face {
-  font-family: Pretendard;
-  src: url("fonts/PretendardVariable.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Barlow Condensed";
   src: url("fonts/barlow-condensed-900.woff2") format("woff2");
   font-weight: 900;
@@ -20,9 +12,7 @@
   --muted: #c0bfb8;
   --line: #393936;
   --red: #d21e29;
-  --gutter: max(5vw, (100vw - 1400px) / 2);
   --space: clamp(64px, 7vw, 112px);
-  --bar: 84px;
   font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -58,46 +48,23 @@ svg {
 .symbols { position: absolute; width: 0; height: 0; }
 .down { transform: rotate(90deg); }
 .up { transform: rotate(-90deg); }
-.wrap { margin-inline: var(--gutter); }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
 .skip {
-  position: absolute;
+  position: fixed;
   top: 10px;
   left: 10px;
   background: var(--paper);
   padding: 14px;
-  z-index: 3;
+  z-index: 20;
   transform: translateY(-150%);
 }
 .skip:focus { transform: none; }
 
-header { position: relative; z-index: 2; }
-.bar, .bar a, nav, .jump, .copy, footer .wrap, footer .wrap > a, dialog form {
+.jump, .copy, footer .wrap, footer .wrap > a, dialog form {
   display: flex;
   align-items: center;
 }
-.bar {
-  height: var(--bar);
-  border-bottom: 1px solid var(--line);
-  font-weight: 550;
-  font-size: 16px;
-}
-.bar a { min-height: 44px; }
-.brand { gap: 10px; font-size: 20px; line-height: .94; font-weight: 780; letter-spacing: -.045em; }
-.brand img { width: 32px; }
-nav { margin-left: auto; gap: clamp(24px, 3vw, 50px); }
-.menu { display: none; }
-.product {
-  order: 1;
-  gap: 16px;
-  margin-left: clamp(24px, 3vw, 50px);
-  padding: 0 20px;
-  border: 1px solid #66665f;
-  border-radius: 32px;
-  font-weight: 620;
-}
-.product svg { width: 18px; }
-nav a:hover, .product:hover, footer a:hover, .address a:hover {
+footer a:hover, .address a:hover {
   text-decoration: underline;
   text-underline-offset: .25em;
 }
@@ -133,7 +100,7 @@ h1 span { display: block; color: var(--red); }
   padding: 12px;
   transition: background .2s, border-color .2s;
 }
-.jump:hover svg, .product:hover { border-color: var(--red); background: var(--red); color: white; }
+.jump:hover svg, .site-action:hover { border-color: var(--red); background: var(--red); color: white; }
 .kiln {
   position: absolute;
   inset: 0 calc(-1 * var(--gutter)) 0 6%;
@@ -251,28 +218,11 @@ dialog figcaption, .details { margin-inline: 24px; }
 .details h3 { font-size: 21px; margin-bottom: 6px; }
 
 @media (max-width: 900px) {
-  :root { --gutter: 5vw; --bar: 76px; }
   .studio, .contact .wrap { grid-template-columns: 1fr; gap: 28px; }
   .address a { font-size: 5.5vw; }
   .kiln { left: 12%; }
 }
 @media (max-width: 700px) {
-  :root { --bar: 66px; --gutter: 6vw; }
-  .brand { font-size: 16px; gap: 8px; }
-  .brand img { width: 25px; }
-  .menu { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -11px 0 12px; }
-  .menu[aria-expanded=true] svg { display: none; }
-  .menu[aria-expanded=true]::before { content: "×"; font-size: 28px; font-weight: 400; }
-  nav {
-    position: absolute;
-    inset: var(--bar) 0 auto;
-    background: var(--paper);
-    padding: 10px var(--gutter) 18px;
-    display: grid;
-    gap: 4px;
-  }
-  .menu[aria-expanded=false] + nav { display: none; }
-  .product { order: 0; margin-left: auto; font-size: 14px; gap: 7px; padding-inline: 12px; }
   .hero-inner { padding-block: 40px 12px; }
   .kiln { position: relative; inset: auto; margin: -48px calc(-1 * var(--gutter)) 0; height: 74vw; }
   .kiln img { object-position: 70% center; }
@@ -297,12 +247,6 @@ dialog figcaption, .details { margin-inline: 24px; }
   footer small { order: 1; width: 100%; font-size: 13px; }
   dialog form { padding: 10px 14px; }
   dialog figcaption, .details { margin-inline: 16px; }
-}
-@media (max-width: 360px) {
-  .brand { font-size: 15px; gap: 6px; }
-  .brand img { width: 23px; }
-  .product { font-size: 14px; gap: 4px; }
-  .menu { margin-left: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
