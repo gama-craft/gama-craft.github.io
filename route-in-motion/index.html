@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/route-in-motion.svg" type="image/svg+xml">
   <link rel="preload" href="assets/ride.webp" as="image">
-  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="studio.css?v=gpx-faq">
   <script defer src="release.js?v=1.17.0"></script>
   <script defer src="studio.js?v=1.17.0"></script>
 </head>
@@ -224,7 +224,19 @@
       <div><p class="section-id"><b>04</b> FAQ</p><h2 id="faq-title">자주 묻는 질문</h2></div>
       <div>
         <details><summary>무료로 사용할 수 있나요?</summary><p>네. 회원가입 없이 모든 편집 기능과 영상 내보내기를 무료로 쓸 수 있습니다.</p></details>
-        <details><summary>스마트워치나 스마트폰으로 기록한 경로도 쓸 수 있나요?</summary><p>기록 앱에서 위치와 시간이 담긴 GPX를 내보내 PC에서 여세요. 고도와 경사도를 표시하려면 높이 정보도 필요합니다.</p></details>
+        <details>
+          <summary>삼성 헬스나 Strava에서 GPX를 어떻게 받나요?</summary>
+          <p id="gpx-export">실제로 기록한 GPS 운동을 <strong>.gpx</strong>로 내보낸 뒤 PC의 Route in Motion에서 <strong>열기</strong>로 불러오세요. 영상과 시간을 맞추려면 각 지점의 기록 시각이 필요하고, 고도와 경사도를 표시하려면 고도 정보도 필요합니다.</p>
+          <p><strong>삼성 헬스 · 휴대폰</strong><br>
+            <strong>이번 주 운동 기록 → 해당 운동 → 오른쪽 위 더보기(⋮) → GPX 파일로 경로 공유 → 저장</strong>을 누르세요. 이전 앱에서는 <strong>GPX 파일로 내보내기</strong>로 표시될 수 있습니다. 저장한 파일은 <strong>내 파일 → 내장 저장공간 → Download → 삼성 헬스 → GPX</strong>에서 찾을 수 있습니다. 메뉴가 안 보이면 해당 운동에 지도 경로가 있는지, 삼성 헬스 설정의 <strong>위치정보</strong>가 켜져 있는지 확인하세요. <a href="https://community.samsung.com/kr/conversations/samsung-health/gpx-%ED%8C%8C%EC%9D%BC-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-%EA%B8%B0%EB%8A%A5/r1_38479729">삼성 헬스 안내</a></p>
+          <p><strong>Strava · PC 웹</strong><br>
+            Strava 웹사이트에 로그인하고 <strong>내 활동 기록</strong>에서 운동을 여세요. 활동 페이지의 <strong>더보기(···) → Export GPX</strong>를 선택하면 PC에 내려받습니다. <a href="https://support.strava.com/en-us/articles/15401919-how-do-i-export-my-strava-data">Strava 내보내기 안내</a></p>
+          <p><strong>Garmin Connect · PC 웹</strong><br>
+            Garmin Connect 웹사이트에서 <strong>활동 → 모든 활동</strong>으로 이동해 운동을 여세요. 오른쪽 위 톱니바퀴에서 <strong>Export to GPX</strong>를 선택하세요. <a href="https://support.garmin.com/en-US/?faq=W1TvTPW8JZ6LfJSfK512Q8">Garmin Connect 내보내기 안내</a></p>
+          <p><strong>Apple Watch 운동 앱 · Strava를 거치는 방법</strong><br>
+            iPhone의 Strava 앱에서 <strong>설정 → 앱 및 기기 관리(Manage Apps and Devices) → 건강(Health)</strong>을 열고 <strong>운동</strong>과 <strong>경로</strong> 접근을 허용하세요. 최근 30일 내 Apple Watch 기본 운동 앱으로 기록한 활동 옆의 <strong>가져오기(Import)</strong>를 누른 뒤, 위의 Strava 웹 절차로 받으세요. <a href="https://support.strava.com/en-us/articles/15402024-apple-health-and-strava">Apple 건강 연동 안내</a></p>
+          <p>GPS 경로가 없는 실내 운동은 앱에서 GPX 내보내기를 지원하지 않을 수 있습니다. 미리 그린 코스에는 기록 시각이 없을 수 있으니, 속도와 영상 타이밍을 맞출 때는 <strong>완료한 운동 기록</strong>을 내보내세요.</p>
+        </details>
         <details><summary>GPX 기록은 외부로 전송되나요?</summary><p>GPX 파일과 시간 기록은 PC에서 처리합니다. 주변 지도를 받을 때는 조회 범위와 선택한 지도 항목을 외부 지도 서버로 보내므로 이동 지역을 추정할 수 있습니다. 앱 설정에서 서버와 캐시 저장 여부를 바꾸거나 캐시를 지울 수 있습니다.</p><p><strong>.routeproj</strong>에는 원본 GPX, 지도, 핀, 편집 내용과 선택한 미리보기 사진이 포함됩니다. 다른 사람에게 보내기 전 출발지와 도착지 등 개인 정보가 있는지 확인하세요.</p></details>
         <details><summary>카메라 영상도 자동으로 잘라 주나요?</summary><p>앱에서는 GPX 오버레이만 자릅니다. 원본 영상은 <a href="#editors">마커</a>를 참고해 편집기에서 자르세요.</p></details>
         <details><summary>FFmpeg를 따로 설치해야 하나요?</summary><p>MOV와 MP4를 만들 때 필요합니다. 첫 실행 때나 <strong>앱 설정 → FFmpeg 관리</strong>에서 약 114MB를 받으세요. PNG 시퀀스는 바로 저장할 수 있습니다.</p></details>

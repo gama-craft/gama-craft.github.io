@@ -204,6 +204,7 @@ dl>div+div{border-top:1px solid var(--line);margin-top:22px;padding-top:22px}
 dt{font-size:17px;font-weight:650}
 em{font-size:12px;display:inline-block;margin-left:4px;color:var(--soft);font-style:normal}
 .faq summary{font-size:clamp(17px,1.38vw,22px)}
+#gpx-export{margin-top:6px}
 .faq details:last-child{border-bottom:none}
 .faq details:last-child:not([open]) summary{padding-bottom:0}
 .download{grid-template-columns:46% 1fr;align-items:start}
