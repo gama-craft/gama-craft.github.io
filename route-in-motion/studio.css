@@ -59,9 +59,9 @@ h1 span{display:block;color:var(--orange)}
 .cta svg{stroke-width:2.3;width:21px;height:21px}
 .meta{font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--muted);margin-top:10px}
 .get .meta{text-align:center}
-.verify-link{text-align:center;font-size:12px;color:var(--muted);margin-top:5px}
-.verify-link:hover,.steps p a:hover{color:var(--soft)}
-.steps p a,.verify-link{text-underline-offset:3px;text-decoration:underline}
+.get .meta:empty{display:none}
+.steps p a:hover{color:var(--soft)}
+.steps p a{text-underline-offset:3px;text-decoration:underline}
 .demo{min-width:0}
 .activities{display:flex;gap:clamp(22px,2.3vw,45px);margin-bottom:15px;align-items:center}
 .activities button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:9px;position:relative;font-size:clamp(14px,1.15vw,18px);font-weight:650;letter-spacing:-.02em;color:var(--muted)}
@@ -211,13 +211,16 @@ em{font-size:12px;display:inline-block;margin-left:4px;color:var(--soft);font-st
 #gpx-export{margin-top:6px}
 .faq details:last-child{border-bottom:none}
 .faq details:last-child:not([open]) summary{padding-bottom:0}
-.download{grid-template-columns:46% 1fr;align-items:start}
+.download{grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-areas:"icon ." "title action" "publisher file";row-gap:14px;align-items:start}
 /* Leave enough scrollable space to align the final section below the header. */
 .product-end{display:flex;flex-direction:column;min-height:calc(100dvh - var(--site-header-height))}
 .product-end footer{margin-block-start:auto}
-.download h2{font:900 calc(clamp(52px,6vw,98px) * var(--fit))/1 var(--display);text-transform:uppercase;letter-spacing:-.018em;margin:20px 0 14px}
-.file{max-width:515px}
-.file .meta{text-align:left}
+.download-icon{grid-area:icon}
+.download h2{grid-area:title;align-self:center;font:900 calc(clamp(52px,6vw,98px) * var(--fit))/1 var(--display);text-transform:uppercase;letter-spacing:-.018em}
+.download-cta{grid-area:action;justify-self:start;align-self:center}
+.download-publisher{grid-area:publisher;align-self:baseline}
+.file{grid-area:file;align-self:baseline;max-width:515px}
+.file .meta{margin-top:0}
 .download .file .notice{margin-top:14px;font-size:14px;line-height:1.7}
 #pick-zip{display:inline-flex;font-weight:650;font-size:14px;border:1px solid #65655f;border-radius:8px;padding:10px 15px;align-items:center}
 #pick-zip:hover{border-color:var(--orange)}
@@ -280,7 +283,7 @@ body:has(dialog[open]){overflow:hidden}
   .formats{grid-template-columns:minmax(0,1fr)}
   .format-shot{max-width:365px}
   .steps{gap:3%}.steps p{font-size:14px}
-  .download{gap:4%}
+  .download{column-gap:4%}
 }
 @media (max-width:700px){
   :root{--site-header-height:70px}
@@ -310,8 +313,9 @@ body:has(dialog[open]){overflow:hidden}
   .steps li+li{margin-top:26px}.steps p{grid-column:2;margin-top:7px}
   .steps li::before{border:0;margin:0;padding:0;font-size:31px}
   .formats{margin-top:36px;padding:20px}dl>div{display:block}dd{margin-top:6px;font-size:14px}
-  .download>div>img{width:48px}.download h2{margin-block:14px 6px}
-  .download .file{margin-top:23px;max-width:none}.file .cta{width:100%}.file .meta{text-align:center}
+  .download-icon{width:48px}.download h2{margin-block:14px 6px}
+  .download-cta{width:100%;margin-top:23px}
+  .download .file{margin-top:10px;max-width:none}.file .meta{text-align:center}
   .support a{margin-top:15px;display:inline-block}
   footer div{font-size:13px;gap:16px}footer p{font-size:11px}
   footer b{flex-basis:100%}

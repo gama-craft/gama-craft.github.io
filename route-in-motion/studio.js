@@ -20,9 +20,12 @@
   const fromStore = !offline && /^[A-Z0-9]{12,14}$/.test(storeId);
   const zipUrl = offline ? offline.content + filename :
     "https://github.com/gama-craft/gama-craft.github.io/releases/download/" + release.tag + "/" + filename;
-  const info = fromStore ? "Windows x64  ·  무료" :
-    "v" + release.version + " 베타  ·  Windows x64  ·  ZIP " + (release.bytes / 1e6).toFixed(1) + " MB";
-  all("[data-version]").forEach(node => { node.textContent = info; });
+  const version = "v" + release.version + " 베타";
+  const size = (release.bytes / 1e6).toFixed(1) + " MB";
+  const info = fromStore ? "Windows x64  ·  무료" : version + "  ·  Windows x64  ·  ZIP " + size;
+  all("[data-version]").forEach(node => {
+    node.textContent = node.dataset.version === "compact" ? (fromStore ? "" : version + "  ·  " + size) : info;
+  });
   all("[data-download]").forEach(link => {
     if (fromStore) {
       link.href = "https://apps.microsoft.com/store/detail/" + storeId;
@@ -34,7 +37,7 @@
     link.setAttribute("aria-label", link.textContent.trim() + ", " + info);
   });
   if (fromStore) {
-    $(".verify-link").hidden = $("#verify-zip").hidden = true;
+    $("#verify-zip").hidden = true;
     $("#download-notice").hidden = true;
     $("#install-step").textContent = "Microsoft Store에서 앱을 설치하고 실행하세요.";
   } else {
