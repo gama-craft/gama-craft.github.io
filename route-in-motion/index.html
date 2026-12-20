@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/route-in-motion.svg" type="image/svg+xml">
   <link rel="preload" href="assets/ride.webp" as="image">
-  <link rel="stylesheet" href="studio.css?v=marker-layout">
+  <link rel="stylesheet" href="studio.css?v=marker-export-layout">
   <link rel="stylesheet" href="../back-to-top.css">
   <script defer src="release.js?v=1.17.0"></script>
   <script defer src="studio.js?v=marker-layout"></script>
@@ -229,14 +229,15 @@
           <p>지도에 인증센터가 보이지 않으면 <strong>지도 → 지형 · 시설 → 국토종주 인증센터</strong>를 켜세요.</p>
         </div>
       </section>
-      <div class="formats">
-        <div class="format-shot"><h3>어떤 형식이 좋을까요?</h3><button data-zoom="estimate" aria-label="실제 영상 내보내기 확인 창 확대"><img src="assets/estimate.webp" loading="lazy" alt="6분 32초 예제의 프레임 수, 예상 용량과 제외한 시간을 보여주는 앱 화면"></button></div>
+      <section class="formats" aria-labelledby="formats-title">
+        <h3 id="formats-title">어떤 형식이 좋을까요?</h3>
+        <div class="format-shot"><button data-zoom="estimate" aria-label="실제 영상 내보내기 확인 창 확대"><img src="assets/estimate.webp" width="480" height="359" loading="lazy" alt="6분 32초 예제의 프레임 수, 예상 용량과 제외한 시간을 보여주는 앱 화면"></button></div>
         <dl>
           <div><dt>투명 MOV <em>추천</em></dt><dd>ProRes 4444의 알파 채널을 지원하는 편집기라면 원본 영상 위에 바로 올리세요. 작은 글씨와 가는 지도 선이 또렷합니다.</dd></div>
           <div><dt>초록 배경 MP4</dt><dd>파일을 작게 만들고 싶을 때 쓰세요. 편집기에서 크로마 키 효과로 초록색 배경을 제거합니다.</dd></div>
           <div><dt>투명 PNG 시퀀스</dt><dd>FFmpeg 없이 투명한 프레임을 저장합니다. 편집기에서 첫 파일을 이미지 시퀀스로 가져오고 프레임 속도를 맞추세요.</dd></div>
         </dl>
-      </div>
+      </section>
     </section>
 
     <section class="block wrap faq" id="faq" aria-labelledby="faq-title">
