@@ -110,7 +110,7 @@
       menu.focus();
     }
   });
-  matchMedia("(min-width: 701px)").addEventListener("change", () => setMenu(false));
+  matchMedia("(min-width: 821px)").addEventListener("change", () => setMenu(false));
 
   // 이 예시에서는 같은 위치에 그려진 두 지도를 번갈아 보여 줍니다.
   const toggles = all("[data-toggle]");
