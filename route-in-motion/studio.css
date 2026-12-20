@@ -45,7 +45,7 @@ nav a:hover,footer a:hover,.credit:hover,figcaption a:hover{color:var(--soft)}
 .nav-cta:hover{color:#111;background:var(--ink);border-color:var(--ink)}
 .menu{display:none}
 
-.hero{display:grid;grid-template-columns:31% minmax(0,1fr);align-items:center;gap:5%;padding-block:clamp(56px,5vw,96px) clamp(67px,6.4vw,110px)}
+.hero{display:grid;grid-template-columns:31% minmax(0,1fr);align-items:center;gap:5%;padding-block:clamp(26px,2.1vw,42px) clamp(67px,6.4vw,110px)}
 .eyebrow,.section-id{display:flex;align-items:center;gap:13px;font:700 12px/1.2 'Segoe UI',Arial,sans-serif;letter-spacing:.16em}
 .eyebrow{color:#cccac2}
 .eyebrow img{width:clamp(32px,2.8vw,43px)}
@@ -271,7 +271,7 @@ body:has(dialog[open]){overflow:hidden}
   .presets{padding:25px 0;margin-top:36px}
   :root{--site-header-height:76px}
   .wrap{width:89%}.site-header{gap:22px}nav{gap:22px}
-  .hero{display:flex;flex-direction:column;align-items:stretch;padding:48px 0}
+  .hero{display:flex;flex-direction:column;align-items:stretch;padding-block:28px 48px}
   .lead{display:grid;column-gap:5%;grid-template-columns:42% 1fr;align-items:start}
   .eyebrow{grid-column:1;grid-row:1;font-size:11px}.eyebrow img{width:30px}
   h1{grid-column:1;grid-row:2/4;font-size:calc(11.6vw * var(--fit));margin:12px 0 0}
@@ -290,7 +290,7 @@ body:has(dialog[open]){overflow:hidden}
   .wrap{width:89.5%}.site-header{gap:12px}
   .brand{font-size:16px;gap:8px}.brand>img{width:25px}
   .nav-cta{font-size:13px;padding:7px 13px;gap:8px}
-  .hero{padding:34px 0 42px}.lead{display:contents}
+  .hero{padding-block:22px 42px}.lead{display:contents}
   .eyebrow{font-size:10px;gap:10px}.eyebrow img{width:28px}
   h1{font-size:calc(14vw * var(--fit));line-height:1;white-space:normal;margin:15px 0 19px;letter-spacing:-.023em}
   h1 span{display:inline}.pitch{font-size:22px}.intro{font-size:15px;line-height:1.6;max-width:28em;margin-top:7px}
