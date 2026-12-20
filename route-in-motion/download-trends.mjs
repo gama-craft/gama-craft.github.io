@@ -6,6 +6,9 @@ const filters = document.getElementById("history-filters");
 const period = document.getElementById("history-period");
 const release = document.getElementById("history-release");
 const status = document.getElementById("history-status");
+const chart = document.getElementById("history-chart");
+const chartPlot = document.getElementById("chart-plot");
+const chartReading = document.getElementById("chart-reading");
 const table = document.getElementById("history-table");
 const save = document.getElementById("history-save");
 let snapshots = [];
@@ -25,6 +28,64 @@ function difference(before, after, tag) {
   return sum;
 }
 
+function renderChart(peak) {
+  chart.hidden = !intervals.length;
+  chartPlot.replaceChildren();
+  if (chart.hidden) return;
+
+  const oldest = intervals.at(-1).start;
+  const newest = intervals[0].end;
+  const origin = Date.parse(oldest);
+  const range = Date.parse(newest) - origin;
+  const ceiling = peak === 1 ? 1 : Math.ceil(peak / 2) * 2;
+  const ticks = ceiling === 1 ? [1, 0] : [ceiling, ceiling / 2, 0];
+  document.getElementById("chart-y").replaceChildren(...ticks.map(value => {
+    const label = document.createElement("span");
+    label.textContent = number.format(value);
+    return label;
+  }));
+  document.getElementById("chart-start").textContent = oldest;
+  document.getElementById("chart-end").textContent = newest;
+  const center = document.getElementById("chart-center");
+  const centerOffset = Math.floor(range / dayMillis / 2) * dayMillis;
+  center.textContent = range >= 7 * dayMillis
+    ? new Date(origin + centerOffset).toISOString().slice(0, 10)
+    : "";
+  center.style.setProperty("--center", centerOffset / range * 100 + "%");
+  chartPlot.toggleAttribute("data-mid", ticks.length === 3);
+
+  let selected;
+  function select(slot) {
+    if (selected) {
+      selected.tabIndex = -1;
+      selected.setAttribute("aria-pressed", "false");
+    }
+    selected = slot;
+    selected.tabIndex = 0;
+    selected.setAttribute("aria-pressed", "true");
+    chartReading.textContent = selected.getAttribute("aria-label");
+  }
+
+  const slots = intervals.slice().reverse().map(({start, end, count}) => {
+    const slot = document.createElement("button");
+    slot.type = "button";
+    slot.className = "chart-slot";
+    slot.tabIndex = -1;
+    slot.setAttribute("aria-pressed", "false");
+    slot.setAttribute("aria-label", start + " → " + end + " · " + (count === null ? "집계 불가" : number.format(count) + "회"));
+    slot.style.setProperty("--start", (Date.parse(start) - origin) / range * 100 + "%");
+    slot.style.setProperty("--span", (Date.parse(end) - Date.parse(start)) / range * 100 + "%");
+    slot.style.setProperty("--height", (count ?? 0) / ceiling * 100 + "%");
+    slot.toggleAttribute("data-missing", count === null);
+    slot.addEventListener("click", () => select(slot));
+    slot.addEventListener("focus", () => select(slot));
+    slot.addEventListener("pointerenter", () => { chartReading.textContent = slot.getAttribute("aria-label"); });
+    return slot;
+  });
+  chartPlot.append(...slots);
+  select(slots.at(-1));
+}
+
 function render() {
   const first = snapshots[0];
   const last = snapshots.at(-1);
@@ -42,6 +103,8 @@ function render() {
   body.replaceChildren();
   table.hidden = !intervals.length;
   save.hidden = !intervals.length;
+  const peak = Math.max(1, ...intervals.map(interval => interval.count ?? 0));
+  renderChart(peak);
   if (!first) return;
 
   status.textContent = "가장 오래된 기록 " + first.date + " · 마지막 집계 " + last.recorded.slice(0, 16).replace("T", " ");
@@ -51,7 +114,6 @@ function render() {
     status.textContent += " · 선택한 기간에 표시할 변화 기록이 없습니다.";
   }
 
-  const peak = Math.max(1, ...intervals.map(interval => interval.count ?? 0));
   for (const {start, end, count} of intervals) {
     const row = body.insertRow();
     const dates = document.createElement("span");
@@ -93,6 +155,8 @@ async function update() {
     if (activeRequest !== controller) return;
     snapshots = data.snapshots;
     if (!snapshots.length) {
+      filters.hidden = true;
+      render();
       status.textContent = "첫 집계를 기다리고 있습니다.";
       return;
     }
@@ -122,6 +186,21 @@ save.addEventListener("click", () => {
   link.download = "RouteInMotion-download-history-" + korea.format(new Date()) + ".csv";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+chartPlot.addEventListener("pointerleave", () => {
+  const selected = chartPlot.querySelector('[aria-pressed="true"]');
+  if (selected) chartReading.textContent = selected.getAttribute("aria-label");
+});
+chartPlot.addEventListener("keydown", event => {
+  let next;
+  if (event.key === "ArrowLeft") next = event.target.previousElementSibling;
+  if (event.key === "ArrowRight") next = event.target.nextElementSibling;
+  if (event.key === "Home") next = chartPlot.firstElementChild;
+  if (event.key === "End") next = chartPlot.lastElementChild;
+  if (next) {
+    event.preventDefault();
+    next.focus();
+  }
 });
 period.addEventListener("change", render);
 release.addEventListener("change", render);

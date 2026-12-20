@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="studio.css">
   <script defer src="release.js?v=1.17.0"></script>
   <script defer src="downloads.js?v=2"></script>
-  <script type="module" src="download-trends.mjs"></script>
+  <script type="module" src="download-trends.mjs?v=2"></script>
   <style>
     .wrap{max-width:860px}
     .site-header{gap:10px}
@@ -41,6 +41,21 @@
     .history-filters label{display:flex;align-items:center;gap:8px;font-size:14px}
     .history-filters select{font:inherit;color:var(--ink);background:#1d1d1b;border:1px solid #52524e;border-radius:8px;padding:7px 8px;color-scheme:dark}
     .history-status{margin-top:14px}
+    .history-chart{margin:16px 0 22px;padding:clamp(12px,3vw,22px);border:1px solid var(--line);border-radius:13px;background:#1d1d1b;font-variant-numeric:tabular-nums}
+    .history-chart figcaption{align-items:baseline;margin:0 0 18px}
+    .history-chart h3{margin:0;font-size:14px;color:var(--ink)}
+    #chart-reading{margin:0;font-size:13px;color:#bdbdb5}
+    .chart-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 9px;font-size:12px;color:#bdbdb5}
+    .chart-y{display:flex;flex-direction:column;justify-content:space-between;text-align:right;line-height:1;margin-block:-.5em}
+    .chart-x{grid-column:2;display:flex;justify-content:space-between;position:relative}
+    #chart-center{position:absolute;left:var(--center);transform:translateX(-50%)}
+    .chart-plot{position:relative;height:clamp(118px,23vw,180px);border-block:1px solid #52524e}
+    .chart-plot[data-mid]::before{content:"";position:absolute;top:50%;inset-inline:0;border-top:1px solid #353531}
+    button.chart-slot{position:absolute;inset-block:0;left:var(--start);width:var(--span);padding:0;border:0;border-radius:0;background:none}
+    .chart-slot:hover,.chart-slot[aria-pressed=true]{background:#ffffff12}
+    .chart-slot:focus-visible{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+    .chart-slot::after{content:"";position:absolute;bottom:0;inset-inline:clamp(0px,calc((100% - 3px)/3),3px);height:max(2px,var(--height));background:var(--soft);border-radius:2px 2px 0 0}
+    .chart-slot[data-missing]::after{height:0;border-bottom:2px dashed #bdbdb5;background:none}
     .trend-visual{width:32%;padding-left:12px}
     .trend-bar{display:block;height:5px;border-radius:4px;background:var(--soft);width:var(--fill)}
     @media(max-width:520px){
@@ -50,6 +65,7 @@
       dt,th,td,#status,.help,.history-status{font-size:13px}
       .nav-cta,button{font-size:12px;padding:8px 10px}
       td small{display:block;margin-left:0}
+      #chart-center{visibility:hidden}
       .trend-visual{width:14%}
       .trend-dates{display:inline-block}
     }
@@ -103,11 +119,22 @@
         </label>
       </div>
       <p id="history-status" class="history-status" role="status">기록된 집계를 불러오는 중입니다.</p>
+      <figure id="history-chart" class="history-chart" aria-labelledby="chart-title" hidden>
+        <figcaption>
+          <h3 id="chart-title">다운로드 증가 횟수</h3>
+          <p id="chart-reading"></p>
+        </figcaption>
+        <div class="chart-grid">
+          <div id="chart-y" class="chart-y" aria-hidden="true"></div>
+          <div id="chart-plot" class="chart-plot" role="group" aria-label="기간별 다운로드 증가 횟수"></div>
+          <div class="chart-x" aria-hidden="true"><span id="chart-start"></span><span id="chart-center"></span><span id="chart-end"></span></div>
+        </div>
+      </figure>
       <table id="history-table" aria-label="집계일 사이 다운로드 증가" hidden>
         <thead><tr><th scope="col">집계 기간</th><th scope="col" class="numeric" colspan="2">증가 횟수</th></tr></thead>
         <tbody></tbody>
       </table>
-      <p class="help">한국 시간 기준으로 GitHub 누적 수치를 매일 기록합니다. 집계가 빠진 날이 있으면 그 기간을 합쳐서 표시합니다. 기존 파일이 교체되거나 삭제된 기간의 증가 횟수는 ‘—’로 표시합니다.</p>
+      <p class="help">한국 시간 기준으로 GitHub 누적 수치를 매일 기록합니다. 집계가 빠진 날이 있으면 그 기간을 합쳐서 표시합니다. 파일이 교체되거나 삭제되어 증가 횟수를 계산할 수 없는 구간은 표에서 ‘—’, 그래프에서 점선으로 표시합니다.</p>
     </section>
   </main>
 </body>
