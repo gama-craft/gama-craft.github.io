@@ -10,7 +10,8 @@
   <link rel="icon" href="assets/route-in-motion.svg" type="image/svg+xml">
   <link rel="stylesheet" href="studio.css">
   <script defer src="release.js?v=1.17.0"></script>
-  <script defer src="downloads.js?v=1.17.0"></script>
+  <script defer src="downloads.js?v=2"></script>
+  <script type="module" src="download-trends.mjs"></script>
   <style>
     .wrap{max-width:860px}
     .site-header{gap:10px}
@@ -19,13 +20,13 @@
     h1#title{font:800 clamp(28px,5vw,42px)/1.3 var(--body);letter-spacing:-.055em;margin:10px 0 0}
     .totals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0}
     .totals>div{display:block;margin:0;background:#1d1d1b;border:1px solid var(--line);padding:clamp(14px,3vw,26px);border-radius:13px}
-    dt,th,#status,.help{color:#bdbdb5;font-size:14px;font-weight:500}
+    dt,th,#status,.help,.history-status{color:#bdbdb5;font-size:14px;font-weight:500}
     .totals dd{color:var(--ink);font-size:clamp(30px,6vw,54px);line-height:1.3;font-weight:750;margin:6px 0 0;letter-spacing:-.04em}
     #total,a:hover{color:var(--soft)}
     .totals,table{font-variant-numeric:tabular-nums}
     table{border-collapse:collapse;width:100%;margin:14px 0 22px;text-align:left}
     th,td{padding:15px 0;border-bottom:1px solid var(--line)}
-    th:last-child,td:last-child{text-align:right}
+    th.numeric,td.numeric{text-align:right}
     td:first-child{font-weight:650}
     td small{margin-left:8px;color:var(--soft);white-space:nowrap;font-size:12px}
     button{border:1px solid #52524e;padding:8px 15px;border-radius:8px;font-size:14px;font-weight:600}
@@ -34,13 +35,23 @@
     #status[data-error]{color:#ffab86}
     .help{line-height:1.8}
     .help a,td a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#696960}
+    .history{margin-top:38px;padding-top:28px;border-top:1px solid var(--line)}
+    .history h2{font-size:clamp(20px,4vw,26px);margin:0}
+    .history-filters{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+    .history-filters label{display:flex;align-items:center;gap:8px;font-size:14px}
+    .history-filters select{font:inherit;color:var(--ink);background:#1d1d1b;border:1px solid #52524e;border-radius:8px;padding:7px 8px;color-scheme:dark}
+    .history-status{margin-top:14px}
+    .trend-visual{width:32%;padding-left:12px}
+    .trend-bar{display:block;height:5px;border-radius:4px;background:var(--soft);width:var(--fill)}
     @media(max-width:520px){
       .wrap{width:92%}
       .brand{font-size:16px}
       .totals{gap:8px}
-      dt,th,td,#status,.help{font-size:13px}
+      dt,th,td,#status,.help,.history-status{font-size:13px}
       .nav-cta,button{font-size:12px;padding:8px 10px}
       td small{display:block;margin-left:0}
+      .trend-visual{width:14%}
+      .trend-dates{display:inline-block}
     }
   </style>
 </head>
@@ -66,14 +77,38 @@
       <button id="save" type="button" hidden>CSV 저장</button>
     </div>
     <noscript>통계를 확인하려면 JavaScript를 켜 주세요.</noscript>
-    <table aria-label="배포본별 Windows ZIP 다운로드 수">
-      <thead><tr><th scope="col">배포본</th><th scope="col">공개일</th><th scope="col">다운로드</th></tr></thead>
+    <table id="release-counts" aria-label="배포본별 Windows ZIP 다운로드 수">
+      <thead><tr><th scope="col">배포본</th><th scope="col">공개일</th><th scope="col" class="numeric">다운로드</th><th scope="col" class="numeric">비중</th></tr></thead>
       <tbody></tbody>
     </table>
     <div class="help">
       <p><a href="https://github.com/gama-craft/gama-craft.github.io/releases" rel="noopener" target="_blank">GitHub Releases</a>에서 공개한 Windows ZIP의 누적 횟수입니다. 이전 이름으로 공개된 배포본도 포함합니다. 재다운로드와 배포 확인용 다운로드가 포함되므로 설치자 수와 다릅니다.</p>
-      <p>체크섬과 소스 압축 파일은 제외합니다. 개인별 기록, 접속 지역, 유입 경로는 수집하지 않습니다.</p>
+      <p>체크섬과 소스 압축 파일은 제외합니다. 개인별 기록, 접속 지역, 운영체제·기기, 유입 경로는 수집하지 않습니다.</p>
     </div>
+    <section class="history" aria-labelledby="history-title">
+      <div class="row">
+        <h2 id="history-title">날짜별 다운로드 변화</h2>
+        <button id="history-save" type="button" hidden>변화 CSV 저장</button>
+      </div>
+      <div id="history-filters" class="history-filters" hidden>
+        <label>기간
+          <select id="history-period">
+            <option value="7">최근 7일</option>
+            <option value="30" selected>최근 30일</option>
+            <option value="90">최근 90일</option>
+          </select>
+        </label>
+        <label>배포본
+          <select id="history-release"><option value="">전체</option></select>
+        </label>
+      </div>
+      <p id="history-status" class="history-status" role="status">기록된 집계를 불러오는 중입니다.</p>
+      <table id="history-table" aria-label="집계일 사이 다운로드 증가" hidden>
+        <thead><tr><th scope="col">집계 기간</th><th scope="col" class="numeric" colspan="2">증가 횟수</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="help">한국 시간 기준으로 GitHub 누적 수치를 매일 기록합니다. 집계가 빠진 날이 있으면 그 기간을 합쳐서 표시합니다. 기존 파일이 교체되거나 삭제된 기간의 증가 횟수는 ‘—’로 표시합니다.</p>
+    </section>
   </main>
 </body>
 </html>

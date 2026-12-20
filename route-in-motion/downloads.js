@@ -6,6 +6,7 @@
   const archives = {"route-in-motion": window.routeInMotion.filename, "route-studio": "RouteStudio-Windows-x64.zip"};
   const currentTag = window.routeInMotion.tag;
   const number = new Intl.NumberFormat("ko-KR");
+  const percent = new Intl.NumberFormat("ko-KR", {style: "percent", maximumFractionDigits: 1});
   const kst = new Intl.DateTimeFormat("sv-SE", {
     dateStyle: "short", timeStyle: "medium", timeZone: "Asia/Seoul"
   });
@@ -14,6 +15,7 @@
   const status = document.getElementById("status");
   let rows = [];
   let checked;
+  let total = 0;
 
   async function readCounts(signal) {
     const result = new Map();
@@ -44,9 +46,10 @@
 
   function render() {
     const current = rows.find(item => item.tag === currentTag);
-    document.getElementById("total").textContent = number.format(rows.reduce((sum,r) => sum + r.count,0));
+    total = rows.reduce((sum, row) => sum + row.count, 0);
+    document.getElementById("total").textContent = number.format(total);
     document.getElementById("current").textContent = current ? number.format(current.count) : "—";
-    const body = document.querySelector("tbody");
+    const body = document.querySelector("#release-counts tbody");
     body.replaceChildren();
     for (const item of rows) {
       const row = body.insertRow();
@@ -63,7 +66,12 @@
         name.append(label);
       }
       row.insertCell().textContent = item.date;
-      row.insertCell().textContent = number.format(item.count);
+      const count = row.insertCell();
+      count.className = "numeric";
+      count.textContent = number.format(item.count);
+      const share = row.insertCell();
+      share.className = "numeric";
+      share.textContent = total ? percent.format(item.count / total) : "—";
     }
     save.hidden = !rows.length;
     status.textContent = "조회 시각 " + checked + " (한국 시간)" +
@@ -95,8 +103,8 @@
   }
 
   save.addEventListener("click", () => {
-    const data = [["조회 시각 (한국 시간)","배포본","공개일 (한국 시간)","ZIP 다운로드 수"],
-      ...rows.map(r => [checked,r.version,r.date,r.count])];
+    const data = [["조회 시각 (한국 시간)","배포본","공개일 (한국 시간)","ZIP 다운로드 수","비중"],
+      ...rows.map(r => [checked,r.version,r.date,r.count,total ? percent.format(r.count / total) : ""])];
     const csv = "\uFEFF" + data.map(line => line.join(",")).join("\r\n") + "\r\n";
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
