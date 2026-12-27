@@ -22,6 +22,7 @@ matchMedia('(max-width: 820px)').addEventListener('change', () => setMenu(false)
 const cityDialog = document.querySelector('#city-detail');
 document.querySelector('[aria-controls="city-detail"]').addEventListener('click', () => {
   cityDialog.showModal();
+  cityDialog.scrollTop = 0;
 });
 
 cityDialog.addEventListener('click', event => {

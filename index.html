@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>가마크래프트 | Gama Craft</title>
-  <meta name="description" content="경기도 이천의 소프트웨어 개발 스튜디오 가마크래프트입니다. GPX 기록을 영상에 입히는 Route in Motion과 지도 데이터로 3D 도시를 만드는 도구를 개발합니다.">
+  <meta name="description" content="경기도 이천의 소프트웨어 개발 스튜디오 가마크래프트입니다. GPX 기록을 영상에 입히는 Route in Motion과 한국형 3D 도시 환경 구현 도구를 개발합니다.">
   <meta name="theme-color" content="#111110">
   <link rel="canonical" href="https://gamacraft.com/">
   <meta property="og:type" content="website">
@@ -26,9 +26,9 @@
   <link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site-layout.css?v=ae55f0046e01">
-  <link rel="stylesheet" href="styles.css?v=4dd7584618c4">
+  <link rel="stylesheet" href="styles.css?v=9d237994593f">
   <link rel="stylesheet" href="back-to-top.css">
-  <script src="app.js?v=b1e8c404b62a" defer></script>
+  <script src="app.js?v=04ade524e372" defer></script>
   <script src="back-to-top.js" defer></script>
 </head>
 <body id="top" tabindex="-1">
@@ -83,14 +83,14 @@
         </article>
         <article class="city">
           <figure>
-            <img class="screen" src="images/unity-outlines-and-meshes.webp" width="1650" height="720" alt="지도에서 가져온 건물 윤곽과 Unity에서 높이를 적용한 3D 건물">
+            <img class="screen" src="images/korean-residential-street.webp" width="1280" height="720" alt="붉은 벽돌 빌라와 상가가 골목 양쪽에 늘어선 3D 주택가">
             <figcaption>
-              <span>Unity 도시 모델</span>
+              <span>Unreal Engine으로 구현한 주택가 골목</span>
               <small>지도 데이터 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 기여자</a></small>
             </figcaption>
           </figure>
-          <h3><button type="button" aria-haspopup="dialog" aria-controls="city-detail">3D 도시 환경 구현 도구 <svg aria-hidden="true"><use href="#expand"/></svg></button></h3>
-          <p>OpenStreetMap(OSM)의 도로와 건물 윤곽을 읽어 게임과 주행 시뮬레이션에 쓸 도시를 만듭니다. 위 화면은 지도에서 가져온 건물 외곽선과 Unity에서 높이를 적용한 결과입니다.</p>
+          <h3><button type="button" aria-haspopup="dialog" aria-controls="city-detail">한국형 3D 도시 환경 구현 도구 <svg aria-hidden="true"><use href="#expand"/></svg></button></h3>
+          <p>OpenStreetMap의 도로망과 건물 윤곽에 하이트맵의 고도 정보를 결합합니다. 지형에 맞춰 도로의 경사를 조정하고, 한국 주택가의 빌라와 상가를 절차적으로 생성합니다.</p>
         </article>
       </div>
     </section>
@@ -134,9 +134,23 @@
 
   <dialog id="city-detail" aria-labelledby="city-title">
     <form method="dialog">
-      <h2 id="city-title">3D 도시 환경 구현 도구</h2>
+      <h2 id="city-title">한국형 3D 도시 환경 구현 도구</h2>
       <button aria-label="닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     </form>
+    <div class="villa-models">
+      <figure>
+        <div><img src="images/villa-piloti.webp" width="1400" height="1000" alt="1층에 주차 공간과 공동현관을 둔 붉은 벽돌 빌라"></div>
+        <figcaption>필로티 빌라 <small>Unity</small></figcaption>
+      </figure>
+      <figure>
+        <div><img src="images/villa-exterior-stair.webp" width="1400" height="1000" alt="건물 앞쪽에 계단과 난간이 있는 밝은 벽돌 빌라"></div>
+        <figcaption>외부 계단형 빌라 <small>Unity</small></figcaption>
+      </figure>
+    </div>
+    <div class="details">
+      <h3>한국형 건물의 절차적 생성</h3>
+      <p>지도에 표시되지 않은 창문과 출입구는 건물의 용도와 층수, 외곽선에 따라 위치를 정합니다. 필로티 빌라는 1층에 주차 공간을 두고 안쪽에 공동현관을 배치합니다. 외부 계단형 빌라는 층마다 계단과 난간을 연결하고, 상가는 도로 쪽에 유리창과 간판을 답니다.</p>
+    </div>
     <figure>
       <img src="images/unity-outlines-and-meshes.webp" width="1650" height="720" alt="왼쪽은 지도에서 읽은 평면 윤곽, 오른쪽은 Unity에서 만든 건물 모델">
       <figcaption>
@@ -145,11 +159,9 @@
       </figcaption>
     </figure>
     <div class="details">
-      <h3>지도에서 읽어 온 건물 외곽선</h3>
-      <p>왼쪽 그림에서 가느다란 선으로 그린 도형 하나가 건물 한 채의 바닥 윤곽입니다. 건물 사이의 간격과 도로가 꺾이는 위치를 그대로 옮기기 위해 OpenStreetMap의 위도와 경도를 미터 단위의 좌표로 바꿉니다.</p>
-      <h3>Unity에서 도로와 건물 만들기</h3>
-      <p>도로 중심선에 폭을 주면 차가 다닐 수 있는 노면이 생깁니다. 건물은 외곽선을 따라 벽을 세우고 지붕을 덮습니다. 지도에 높이 정보가 없으면 편집기에서 높이를 따로 지정합니다.</p>
-      <h3>주행 기록을 따라가는 시뮬레이션</h3>
+      <h3>지형에 맞춘 도로 경사와 건물 기초</h3>
+      <p>OpenStreetMap(OSM)에서 도로 중심선과 건물 외곽선을 읽고, 하이트맵(Height Map)에서 같은 위치의 고도를 가져옵니다. 도로는 지형을 따라 오르내리도록 경사를 조정합니다. 건물은 바닥 중심과 둘레의 높이 차를 계산해 경사진 땅에 맞춰 기초를 세웁니다.</p>
+      <h3>도시 디지털 트윈과 주행 시뮬레이션</h3>
       <p>차량의 이동 기록에서 차가 속도를 줄인 교차로를 찾습니다. 3D 도시에서 같은 길을 운전자 눈높이로 따라가면 도로가 얼마나 좁아지는지, 어느 건물이 시야를 가리는지 보입니다.</p>
     </div>
   </dialog>

@@ -139,7 +139,6 @@ h2 { font-size: clamp(32px, 2.7vw, 44px); font-weight: 690; letter-spacing: -.05
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 52px); margin-top: 32px; }
 .screen { aspect-ratio: 1.6; object-fit: cover; outline: 1px solid #ffffff17; outline-offset: -1px; }
 article { position: relative; }
-.city .screen { object-position: right; }
 .project::after, .city button::after { content: ""; position: absolute; inset: 0; }
 h3 { margin: 28px 0 12px; font-weight: 680; font-size: clamp(24px, 2vw, 32px); letter-spacing: -.04em; }
 .project, .city button { display: flex; align-items: center; justify-content: space-between; width: 100%; }
@@ -175,16 +174,23 @@ html:has(dialog[open]) { overflow: hidden; }
 dialog { border: 1px solid var(--line); padding: 0; color: inherit; width: min(94%, 940px); background: var(--paper); }
 dialog::backdrop { background: #000b; }
 dialog form { justify-content: space-between; position: sticky; top: 0; background: var(--paper); padding: 16px 24px; z-index: 2; }
-dialog h2 { font-size: clamp(21px, 4vw, 26px); }
-dialog button { display: grid; place-items: center; width: 44px; height: 44px; }
+dialog h2 { font-size: clamp(18px, 5vw, 26px); }
+dialog button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; }
+dialog button:focus-visible { outline-offset: -2px; }
 dialog figcaption, .details { margin-inline: 24px; }
+.villa-models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+.villa-models figure div { overflow: hidden; }
+.villa-models img { transform: scale(1.75); }
 .details { padding-bottom: 34px; }
-.details h3 { font-size: 21px; margin-bottom: 6px; }
+.details h3 { font-size: 21px; margin-bottom: 6px; text-wrap: balance; }
 
 @media (max-width: 900px) {
   .studio, .contact .wrap { grid-template-columns: 1fr; gap: 28px; }
   .address a { font-size: 5.5vw; }
   .kiln { left: 12%; }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .grid figcaption { flex-direction: column; }
 }
 @media (max-width: 700px) {
   .hero-inner { padding-block: 40px 12px; }
@@ -199,6 +205,7 @@ dialog figcaption, .details { margin-inline: 24px; }
   .jump svg { width: 42px; height: 42px; padding: 9px; }
   figcaption { font-size: 12px; }
   .grid { grid-template-columns: 1fr; gap: 48px; margin-top: 24px; }
+  .grid h3 { font-size: clamp(20px, 6.3vw, 24px); }
   h3 { margin: 16px 0 8px; }
   dl { margin-top: 28px; }
   dl div { grid-template-columns: auto; gap: 6px; padding: 20px 0; }
@@ -210,6 +217,9 @@ dialog figcaption, .details { margin-inline: 24px; }
   footer small { order: 1; width: 100%; font-size: 13px; }
   dialog form { padding: 10px 14px; }
   dialog figcaption, .details { margin-inline: 16px; }
+}
+@media (max-width: 400px) {
+  .villa-models figcaption { flex-direction: column; gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
