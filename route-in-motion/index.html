@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Route in Motion — GPX를 영상 오버레이로 | 가마크래프트</title>
-  <meta name="description" content="러닝 기록과 여행 브이로그에 GPX 지도와 속도를 더하세요. Premiere Pro XML, Final Cut Pro FCPXML, DaVinci Resolve EDL 마커와 CSV를 내보내는 가마크래프트의 무료 Windows 앱입니다.">
+  <meta name="description" content="Route in Motion은 GPX 기록으로 경로 지도와 속도를 영상에 표시하는 무료 Windows 앱입니다. Premiere Pro, Final Cut Pro, DaVinci Resolve용 마커와 편집 구간표(CSV)를 내보낼 수 있습니다.">
   <meta name="theme-color" content="#111110">
   <link rel="canonical" href="https://gamacraft.com/route-in-motion/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="가마크래프트">
   <meta property="og:title" content="Route in Motion — 지나온 길을 영상 위에">
-  <meta property="og:description" content="GPX로 운동 영상과 여행 브이로그에 지도와 속도를 더하세요. 정지 구간은 Premiere Pro·Final Cut Pro·DaVinci Resolve용 마커로 내보내세요.">
+  <meta property="og:description" content="운동 영상과 여행 브이로그에 쓸 경로 지도와 속도 오버레이를 GPX 기록으로 만듭니다. 정지 구간은 영상 편집기용 마커로 저장할 수 있습니다.">
   <meta property="og:url" content="https://gamacraft.com/route-in-motion/">
   <meta property="og:image" content="https://gamacraft.com/route-in-motion/assets/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <link rel="icon" href="assets/route-in-motion.svg" type="image/svg+xml">
   <link rel="preload" href="assets/ride.webp" as="image">
   <link rel="stylesheet" href="../site-layout.css?v=ae55f0046e01">
-  <link rel="stylesheet" href="studio.css?v=e545a8b50e07">
+  <link rel="stylesheet" href="studio.css?v=a5390878e54c">
   <link rel="stylesheet" href="../back-to-top.css">
   <script defer src="release.js?v=1.17.0"></script>
   <script defer src="studio.js?v=d5379c6cfbe1"></script>
@@ -62,7 +62,7 @@
         <p class="eyebrow"><img src="assets/route-in-motion.svg" width="38" height="38" alt=""> GPX VIDEO OVERLAY</p>
         <h1 id="title">ROUTE <span>IN MOTION</span></h1>
         <p class="pitch">지나온 길을 영상 위에.</p>
-        <p class="intro">운동 영상과 여행 브이로그에 GPX로 만든 지도와 속도를 더하세요. 멈춘 구간은 <a href="#editors">편집기 마커</a>로 옮길 수 있습니다.</p>
+        <p class="intro">GPX 기록으로 영상에 경로와 속도를 표시하고, 멈춘 구간은 <a href="#editors">편집기 마커</a>로 저장합니다.</p>
         <div class="get">
           <a class="cta" href="#download" data-download referrerpolicy="no-referrer"><svg aria-hidden="true"><use href="#down"/></svg>Windows용 무료 다운로드</a>
           <p class="meta" data-version="compact"></p>
@@ -97,9 +97,8 @@
     </section>
 
     <section class="block wrap" id="editors" aria-labelledby="edit-title">
-      <p class="section-id"><b>01</b> EDITING WORKFLOW</p>
-      <h2 id="edit-title">정지 구간을 편집기에서 바로 찾으세요.</h2>
-      <p class="subtitle">신호를 기다린 시간과 직접 잘라낸 구간을 타임라인에 표시합니다.</p>
+      <h2 id="edit-title">정지 구간을 마커로 내보내기</h2>
+      <p class="subtitle">마커 파일을 영상 편집기로 가져오면 신호를 기다린 구간과 직접 잘라낸 구간이 타임라인에 표시됩니다.</p>
       <div class="walkthrough">
         <figure>
           <div class="session-box">
@@ -112,7 +111,7 @@
         </figure>
         <div class="chapters">
           <h3>8분 기록을 6분 32초로</h3>
-          <p>원하는 단계부터 재생해 보세요.</p>
+          <p>아래 단계를 누르면 해당 장면부터 재생됩니다.</p>
           <button data-seek="0" aria-controls="session"><time>00:00</time><span>사진 위에서 배치 확인</span></button>
           <button data-seek="3.5" aria-controls="session"><time>00:03</time><span>앞뒤 32초 트림 · 정지 18초 제외</span></button>
           <button data-seek="7.1" aria-controls="session"><time>00:07</time><span>직접 선택한 38초 삭제</span></button>
@@ -164,29 +163,28 @@
     </section>
 
     <section class="block wrap" id="features" aria-labelledby="features-title">
-      <p class="section-id"><b>02</b> FEATURES</p>
-      <h2 id="features-title">내 영상에 어울리는 정보만.</h2>
+      <h2 id="features-title">경로 지도와 이동 기록 편집</h2>
       <div class="features">
         <div class="choices">
           <details open name="feature" data-image="mapview" data-alt="주행 방향을 따라가는 여의도 입체 지도와 속도, 경사도, 고도 프로필">
-            <summary>굽은 길을 따라 회전하는 지도</summary>
-            <p>지도 기울기와 방향을 정하고, 내 위치를 자전거나 오토바이 아이콘으로 표시하세요.</p>
+            <summary>지도 방향과 기울기</summary>
+            <p>길이 꺾일 때마다 지도가 진행 방향을 따라 회전합니다. 북쪽을 위로 고정하거나 지도를 비스듬히 기울일 수도 있습니다.</p>
           </details>
           <details name="feature" data-image="full-route" data-alt="전체 경로와 주변 도로 지도를 동시에 배치한 실제 편집기 화면">
-            <summary>전체 코스와 지금 위치를 한 화면에</summary>
-            <p>전체 코스와 주변 지도를 함께 띄우고 크기와 아이콘을 따로 설정하세요.</p>
+            <summary>전체 경로와 주변 지도</summary>
+            <p>전체 경로 위에서 내 위치를 나타내는 아이콘이 움직입니다. 주변 지도를 함께 띄우면 두 지도의 크기와 아이콘을 따로 설정할 수 있습니다.</p>
           </details>
           <details name="feature" data-image="pins" data-alt="여의도 지도에 출발 지점과 카페, 사진 명소를 추가하는 핀 편집기">
             <summary>여행지 핀과 자전거 인증센터</summary>
-            <p>여행 브이로그에 들른 카페와 전망대를 핀으로 남기세요. 자전거 국토종주 13개 노선의 인증 지점 85곳도 표시할 수 있습니다.</p>
+            <p>여행 중 들른 카페나 전망대에 핀을 찍고 이름을 적으면 브이로그 속 지도에 표시됩니다. 국토종주 자전거길 13개 노선의 인증센터 85곳은 앱에 미리 등록돼 있습니다.</p>
           </details>
           <details name="feature" data-image="trimmed" data-alt="여의도 GPX에서 두 번의 정지와 직접 선택한 구간을 제외한 타임라인">
-            <summary>러닝 중 신호 대기 한 번에 제외</summary>
-            <p>속도와 최소 정지 시간을 정해 멈춘 구간을 건너뛰거나 마커로만 남기세요.</p>
+            <summary>정지 구간 자동 감지</summary>
+            <p>기준 속도와 최소 정지 시간에 따라 GPX에서 정지 구간을 찾습니다. 러닝 중 신호를 기다린 구간을 건너뛰거나 편집용 마커만 남길 수 있습니다.</p>
           </details>
           <details name="feature" data-image="style" data-alt="경사도에 따라 경로 색이 달라지고 고도 변화가 그래프로 보이는 편집 화면">
-            <summary>등산길의 오르막과 내리막을 색으로</summary>
-            <p>고도가 담긴 GPX로 높이 변화를 그래프로 보여주고, 경사에 따라 길의 색을 바꾸세요.</p>
+            <summary>고도 그래프와 경사별 경로 색상</summary>
+            <p>GPX에 담긴 고도 기록으로 등산길의 높이 변화를 그립니다. 경로 색상을 경사도에 맞추면 오르막과 내리막이 서로 다른 색으로 표시됩니다.</p>
           </details>
         </div>
         <figure class="shot">
@@ -200,7 +198,6 @@
     </section>
 
     <section class="block wrap" id="start" aria-labelledby="start-title">
-      <p class="section-id"><b>03</b> GET STARTED</p>
       <h2 id="start-title">GPX 오버레이 사용법</h2>
       <ol class="steps">
         <li><h3>GPX 열기</h3><p><span id="install-step">받은 ZIP의 압축을 모두 푼 뒤 <strong>RouteInMotion.exe</strong>를 실행하세요.</span> 앱의 <strong>열기</strong>에서 내 GPX를 선택하세요. <a href="#gpx-export">기록 앱에서 GPX를 받는 방법</a></p></li>
@@ -229,7 +226,7 @@
     </section>
 
     <section class="block wrap faq" id="faq" aria-labelledby="faq-title">
-      <div><p class="section-id"><b>04</b> FAQ</p><h2 id="faq-title">자주 묻는 질문</h2></div>
+      <h2 id="faq-title">자주 묻는 질문</h2>
       <div>
         <details><summary>무료로 사용할 수 있나요?</summary><p>네. 회원가입 없이 모든 편집 기능과 영상 내보내기를 무료로 쓸 수 있습니다.</p></details>
         <details>
@@ -280,7 +277,7 @@
     </section>
     <footer class="wrap">
     <div><b>© 가마크래프트</b><a href="privacy.html">개인정보 처리방침</a><a href="mailto:contact@gamacraft.com?subject=Route%20in%20Motion">문의하기 ↗</a><a href="#top">맨 위로 ↑</a></div>
-    <p>사진 위의 경로와 수치는 Route in Motion로 만든 예시로, 촬영 당시의 기록과 다릅니다.</p>
+    <p>사진 속 경로와 수치는 Route in Motion으로 만든 합성 예시입니다. 촬영 당시의 기록과 다릅니다.</p>
     <p class="credits">사진 · <a href="https://unsplash.com/license">Unsplash</a> / <a href="https://www.pexels.com/license/">Pexels</a><br>
       자전거 <a href="https://unsplash.com/photos/a-group-of-people-riding-bikes-down-a-road-next-to-a-river-QxRBg2LbjoE">Vau Kim</a> ·
       러닝 <a href="https://www.pexels.com/photo/man-jogging-along-historic-wall-in-seoul-32073499/">Theodore Nguyen</a> ·
