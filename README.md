@@ -9,7 +9,7 @@ Run `python -m http.server 4173 --bind 127.0.0.1` from this directory, then open
 - `index.html`: page content and accessible navigation
 - `site-layout.css`: shared page width, sticky header, and company logo alignment
 - `styles.css`: responsive layout, graphics, and reduced-motion support
-- `app.js`: mobile navigation, scrolling banner controls, Unity comparison dialog, and email copy
+- `app.js`: mobile navigation, Unity comparison dialog, and email copy
 - `images/brand-mark.png`: supplied transparent logo
 - `images/kiln-night.png`: original AI-generated kiln artwork for the homepage
 - `images/unity-outlines-and-meshes.webp`: OSM building outlines and Unity models from the Mechureal development notes

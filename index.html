@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>가마크래프트 | Gama Craft</title>
-  <meta name="description" content="경기도 이천의 개발 스튜디오 가마크래프트입니다. 게임, 시뮬레이션, 창작 도구를 개발합니다. Route in Motion과 디지털 트윈에 활용할 수 있는 3D 도시 환경 구현 도구를 소개합니다.">
+  <meta name="description" content="경기도 이천의 소프트웨어 개발 스튜디오 가마크래프트입니다. GPX 기록을 영상에 입히는 Route in Motion과 지도 데이터로 3D 도시를 만드는 도구를 개발합니다.">
   <meta name="theme-color" content="#111110">
   <link rel="canonical" href="https://gamacraft.com/">
   <meta property="og:type" content="website">
@@ -26,9 +26,9 @@
   <link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site-layout.css?v=ae55f0046e01">
-  <link rel="stylesheet" href="styles.css?v=df2d275b03b1">
+  <link rel="stylesheet" href="styles.css?v=4dd7584618c4">
   <link rel="stylesheet" href="back-to-top.css">
-  <script src="app.js?v=ebd97e54506b" defer></script>
+  <script src="app.js?v=b1e8c404b62a" defer></script>
   <script src="back-to-top.js" defer></script>
 </head>
 <body id="top" tabindex="-1">
@@ -67,17 +67,6 @@
       </div>
     </section>
 
-    <div class="ticker">
-      <div class="ticker-track" aria-hidden="true">
-        <div class="ticker-group">
-          <span>GAMA CRAFT</span><span>GAMES</span><span>DIGITAL TWIN</span><span>SIMULATION</span><span>CREATIVE TOOLS</span>
-        </div>
-      </div>
-      <button type="button" aria-label="흐르는 문구 일시 정지" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
-      </button>
-    </div>
-
     <section class="wrap projects" id="work" aria-labelledby="work-title">
       <h2 id="work-title">제품과 기술</h2>
       <div class="grid">
@@ -90,7 +79,7 @@
             </figcaption>
           </figure>
           <h3><a class="project" href="route-in-motion/">Route in Motion <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-          <p>운동이나 여행 중에 남긴 GPX 기록을 영상에 더하는 Windows용 편집 도구입니다. 경로 지도와 속도, 고도 그래프를 원하는 위치에 배치하고 배경이 투명한 영상으로 저장할 수 있습니다.</p>
+          <p>운동이나 여행 중에 남긴 GPX 기록으로 영상 오버레이를 만드는 Windows 앱입니다. 지도와 속도, 고도 그래프를 투명한 배경에 배치해 원본 영상 위에 겹쳐 쓸 수 있습니다.</p>
         </article>
         <article class="city">
           <figure>
@@ -101,7 +90,7 @@
             </figcaption>
           </figure>
           <h3><button type="button" aria-haspopup="dialog" aria-controls="city-detail">3D 도시 환경 구현 도구 <svg aria-hidden="true"><use href="#expand"/></svg></button></h3>
-          <p>OpenStreetMap(OSM)의 도로망과 건물 윤곽을 3D 엔진으로 옮겨 실제 도시를 재현하는 도구입니다. 완성한 도시 모델은 디지털 트윈의 기반으로 쓰거나 게임 맵과 주행 시뮬레이션에 활용할 수 있습니다.</p>
+          <p>OpenStreetMap(OSM)의 도로와 건물 윤곽을 읽어 게임과 주행 시뮬레이션에 쓸 도시를 만듭니다. 위 화면은 지도에서 가져온 건물 외곽선과 Unity에서 높이를 적용한 결과입니다.</p>
         </article>
       </div>
     </section>
@@ -111,9 +100,9 @@
       <div class="studio-copy">
         <p>가마크래프트는 이천시 신둔면에 자리한 소프트웨어 개발 스튜디오입니다.</p>
         <dl>
-          <div><dt>게임과 전시</dt><dd>Unity와 Unreal Engine으로 게임과 전시 콘텐츠를 만듭니다. 실제 지형을 반영한 게임 맵부터 관람객의 움직임에 반응하는 전시까지, 사용자가 직접 조작하고 탐색할 수 있는 환경을 설계합니다.</dd></div>
-          <div><dt>디지털 트윈</dt><dd>지도 데이터를 바탕으로 도시를 3D로 재현하고, 차량과 항공기의 이동 경로를 시각화합니다. 도로를 따라 이동하거나 상공에서 경로를 내려다보며 주변 환경을 확인할 수 있습니다.</dd></div>
-          <div><dt>연구와 교육</dt><dd>인공지능과 인간·컴퓨터 상호작용(HCI)을 연구하고, 실습 워크숍에서 코드와 제작 과정을 공유합니다.</dd></div>
+          <div><dt>게임과 전시</dt><dd>Unity와 Unreal Engine으로 실제 지형을 반영한 게임 맵을 만듭니다. 전시에서는 관람객의 움직임에 따라 화면 속 장면이 달라지도록 구현합니다.</dd></div>
+          <div><dt>디지털 트윈</dt><dd>지도에서 도로와 건물을 읽어 3D 도시를 만들고, 그 위에 차량과 항공기의 이동 경로를 그립니다. 차가 지나간 길은 운전자의 눈높이에서 따라가거나 상공에서 내려다볼 수 있습니다.</dd></div>
+          <div><dt>연구와 교육</dt><dd>인공지능과 인간·컴퓨터 상호작용(HCI)을 연구합니다. 실습 워크숍에서는 작업에 쓴 코드를 함께 살펴보며 제작 과정을 공유합니다.</dd></div>
         </dl>
       </div>
     </section>
@@ -156,14 +145,12 @@
       </figcaption>
     </figure>
     <div class="details">
-      <h3>지도에서 3D 공간으로</h3>
-      <p>OpenStreetMap에는 도로의 중심선과 건물의 바닥 윤곽이 위도와 경도로 기록돼 있습니다. 이 좌표를 미터 단위로 변환하면 Unity 같은 3D 엔진에서도 길이 꺾이는 지점과 건물 사이의 간격을 유지할 수 있습니다.</p>
-      <h3>도로와 건물 표현</h3>
-      <p>도로 중심선에 폭을 주면 차가 다닐 수 있는 노면이 생깁니다. 건물은 지도에 그려진 윤곽을 따라 벽을 세우고 지붕을 덮습니다. 지도에 높이 정보가 없는 건물은 3D 편집기에서 높이를 따로 조정할 수 있습니다.</p>
-      <h3>도시 디지털 트윈</h3>
-      <p>3D 도시 모델에 실제 이동 기록을 연결하면 차량이 지나간 길을 시간 순서대로 재현할 수 있습니다. 예를 들어 차량이 속도를 줄인 구간을 지도에서 찾고, 그 지점의 도로 폭과 교차로 구조를 입체로 살펴볼 수 있습니다.</p>
-      <h3>게임과 시뮬레이션에서의 활용</h3>
-      <p>게임에서는 실제 골목과 교차로가 이어지는 방식을 살려 이동 경로를 설계할 수 있습니다. 주행 시뮬레이션에서는 같은 구간을 운전자 시점으로 살펴보며 도로의 폭이나 건물에 가려지는 시야를 확인할 수 있습니다.</p>
+      <h3>지도에서 읽어 온 건물 외곽선</h3>
+      <p>왼쪽 그림에서 가느다란 선으로 그린 도형 하나가 건물 한 채의 바닥 윤곽입니다. 건물 사이의 간격과 도로가 꺾이는 위치를 그대로 옮기기 위해 OpenStreetMap의 위도와 경도를 미터 단위의 좌표로 바꿉니다.</p>
+      <h3>Unity에서 도로와 건물 만들기</h3>
+      <p>도로 중심선에 폭을 주면 차가 다닐 수 있는 노면이 생깁니다. 건물은 외곽선을 따라 벽을 세우고 지붕을 덮습니다. 지도에 높이 정보가 없으면 편집기에서 높이를 따로 지정합니다.</p>
+      <h3>주행 기록을 따라가는 시뮬레이션</h3>
+      <p>차량의 이동 기록에서 차가 속도를 줄인 교차로를 찾습니다. 3D 도시에서 같은 길을 운전자 눈높이로 따라가면 도로가 얼마나 좁아지는지, 어느 건물이 시야를 가리는지 보입니다.</p>
     </div>
   </dialog>
 </body>

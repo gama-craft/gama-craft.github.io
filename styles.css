@@ -118,43 +118,7 @@ h1 span { display: block; color: var(--red); }
     linear-gradient(90deg, var(--paper), #111110e8 21%, transparent 54%),
     linear-gradient(0deg, var(--paper), transparent 21%, transparent 78%, var(--paper));
 }
-.ticker {
-  position: relative;
-  overflow: hidden;
-  color: var(--paper);
-  background: var(--red);
-  transform: skewY(-1.6deg);
-  padding-block: 14px;
-}
-.ticker-track { display: flex; width: max-content; }
-.ticker-group {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  min-width: 100vw;
-  white-space: nowrap;
-  font: 900 clamp(30px, 3vw, 48px)/1 "Barlow Condensed", Impact, sans-serif;
-}
-.ticker-group span { display: flex; align-items: center; gap: .75em; padding-left: .75em; }
-.ticker-group span::after {
-  content: "";
-  width: .8em;
-  height: .8em;
-  background: url("images/kiln-brush.svg") center / contain no-repeat;
-}
-.ticker button {
-  position: absolute;
-  inset: 0 0 0 auto;
-  padding-inline: 16px;
-  background: var(--red);
-  box-shadow: -12px 0 16px var(--red);
-}
-.ticker button:focus-visible { outline-offset: -5px; }
-@keyframes scroll-band { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: no-preference) {
-  .ticker-track:has(.ticker-group + .ticker-group) { animation: scroll-band 32s linear infinite; }
-  .ticker.paused .ticker-track { animation-play-state: paused; }
-}
+
 figcaption {
   display: flex;
   flex-wrap: wrap;
@@ -171,7 +135,7 @@ figcaption a { position: relative; z-index: 1; text-decoration: underline; text-
 figcaption a:hover { color: white; }
 
 h2 { font-size: clamp(32px, 2.7vw, 44px); font-weight: 690; letter-spacing: -.05em; }
-.projects { padding-block: clamp(52px, 5vw, 86px) var(--space); }
+.projects { padding-block: clamp(30px, 3vw, 50px) var(--space); }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 52px); margin-top: 32px; }
 .screen { aspect-ratio: 1.6; object-fit: cover; outline: 1px solid #ffffff17; outline-offset: -1px; }
 article { position: relative; }
@@ -229,7 +193,6 @@ dialog figcaption, .details { margin-inline: 24px; }
   .kiln::after {
     background: linear-gradient(0deg, var(--paper), transparent 18%, transparent 60%, var(--paper) 98%);
   }
-  .ticker { padding-block: 11px; }
   h1 { font-size: min(25vw, 128px); }
   .intro p { margin-top: 22px; font-size: clamp(16px, 4.2vw, 19px); }
   .jump { margin-top: 14px; font-size: 14px; gap: 14px; }
@@ -250,8 +213,5 @@ dialog figcaption, .details { margin-inline: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
-  .ticker button, .ticker-group + .ticker-group { display: none; }
-  .ticker-track { width: 100%; }
-  .ticker-group { flex-wrap: wrap; gap: 6px 0; font-size: clamp(18px, 3vw, 32px); }
   * { transition: none !important; }
 }
